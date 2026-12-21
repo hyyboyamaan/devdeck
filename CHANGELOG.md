@@ -4,6 +4,9 @@
 - P7-01: Settings UI — `core/SettingsUI.ahk` (module enable/disable, hotkey
   rebinding, shell & theme preferences, atomic `SaveGlobalConfig` preserving
   unknown keys). Tests in `tests/P7-01_settings_ui_test.ahk`.
+- P7-02: Installer-less distribution & autostart — `core/Dist.ahk` and
+  `scripts/build-release.ps1` (portable mode, `HKCU\...\Run` autostart toggle,
+  opt-in-only GitHub release check). Tests in `tests/P7-02_dist_test.ahk`.
 
 ## [0.6.0] - 2026-12-21
 
