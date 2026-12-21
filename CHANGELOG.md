@@ -16,6 +16,10 @@
   scan_dirs discovery, needs-attention sorting, concurrency-limited & cancellable
   status scans, fetch all, open in terminal/editor). Tests in
   `tests/P4-04_cross_repo_test.ahk`.
+- P4-05: Workspace model & config — `modules/workspace/WorkspaceConfig.ahk`
+  (schema validation for `run`/`terminal`/`editor`/`browser`/`url`/`docker`
+  steps, percentage & named zone-to-rect geometry, monitor selection with primary
+  fallback). Tests in `tests/P4-05_workspace_config_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 
