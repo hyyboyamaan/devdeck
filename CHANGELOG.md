@@ -5,6 +5,10 @@
   `modules/clipforge/Registry.ahk`, `docs/writing-a-transform.md`, safe
   `SafeAccepts`/`SafeRun` wrappers, and user-transform loader. Tests in
   `tests/P3-01_transform_registry_test.ahk`.
+- P3-02: ClipForge Detection layer — `modules/clipforge/Detector.ahk` and
+  `docs/clipforge-detection.md` classifying 19+ formats (`json`, `jsonl`,
+  `jwt`, `base64`, `csv`, `tsv`, `sql`, `xml`, `html`, `stack-trace`, etc.).
+  Tests in `tests/P3-02_detector_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 

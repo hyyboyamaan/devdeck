@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P3-02",
+  "current_slice": "P3-03",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 23,
-    "pending": 31,
+    "done": 24,
+    "pending": 30,
     "in_progress": 0,
     "blocked": 0
   },
@@ -271,10 +271,10 @@
       "title": "Detection layer",
       "file": "docs/slices/P3-02_detection-layer.md",
       "depends_on": ["P3-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/clipforge/Detector.ahk + docs/clipforge-detection.md + 2 tests; 86/86 tests pass."
     },
     {
       "id": "P3-03",
