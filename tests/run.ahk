@@ -66,6 +66,7 @@
 #Include "P3-04_transforms_data_test.ahk"
 #Include "P3-05_transforms_types_jwt_time_test.ahk"
 #Include "P3-06_utility_belt_test.ahk"
+#Include "P3-07_clipforge_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -103,7 +104,8 @@ wiredTests := Map(
     "P3-03_transforms_enc_text_test.ahk", true,
     "P3-04_transforms_data_test.ahk", true,
     "P3-05_transforms_types_jwt_time_test.ahk", true,
-    "P3-06_utility_belt_test.ahk", true
+    "P3-06_utility_belt_test.ahk", true,
+    "P3-07_clipforge_test.ahk", true
 )
 
 

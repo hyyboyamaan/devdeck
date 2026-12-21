@@ -24,6 +24,10 @@
 - P3-06: ClipForge Utility Belt — `modules/clipforge/UtilityBelt.ahk` (live PCRE
   regex tester, LCS unified line diff, 5-field cron explainer & next-N-runs).
   Tests in `tests/P3-06_utility_belt_test.ahk`.
+- P3-07: ClipForge module + paste-through — `modules/clipforge/ClipForge.ahk`
+  (clipboard classification, confidence/recency ranking, live preview,
+  paste-through with clipboard restore, transform chaining with breadcrumbs,
+  5 MB size guard). Tests in `tests/P3-07_clipforge_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 
