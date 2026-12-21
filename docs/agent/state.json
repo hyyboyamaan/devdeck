@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P1-04",
+  "current_slice": "P1-05",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 12,
-    "pending": 42,
+    "done": 13,
+    "pending": 41,
     "in_progress": 0,
     "blocked": 0
   },
@@ -150,10 +150,10 @@
       "title": "Ports: data collection",
       "file": "docs/slices/P1-04_ports-data-collection.md",
       "depends_on": ["P0-05"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/ports/Collector.ahk + 3 tests in tests/P1-04_ports_collector_test.ahk + tests/manual/P1-04.md; 68/68 tests pass."
     },
     {
       "id": "P1-05",

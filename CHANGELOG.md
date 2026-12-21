@@ -49,3 +49,7 @@
   resolution), JetBrains (`ParseJetBrainsTitle`), Explorer (`Shell.Application`
   COM `Document.Folder.Self.Path`), and `LanguageFromPath` extension mapping.
   Tests in `tests/P1-03_context_editors_test.ahk`.
+- P1-04: Ports data collection — `modules/ports/Collector.ahk` (`GetExtendedTcpTable`
+  / `GetExtendedUdpTable` IPv4/IPv6 collection, PID start-time caching, and
+  cwd/parent/cmdline project attribution). Tests in
+  `tests/P1-04_ports_collector_test.ahk`.
