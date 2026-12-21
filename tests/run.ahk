@@ -71,8 +71,10 @@
 #Include "P4-02_ambient_widget_test.ahk"
 #Include "P4-03_gitpulse_actions_test.ahk"
 #Include "..\modules\workspace\WorkspaceConfig.ahk"
+#Include "..\modules\workspace\Launcher.ahk"
 #Include "P4-04_cross_repo_test.ahk"
 #Include "P4-05_workspace_config_test.ahk"
+#Include "P4-06_workspace_launcher_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -116,7 +118,8 @@ wiredTests := Map(
     "P4-02_ambient_widget_test.ahk", true,
     "P4-03_gitpulse_actions_test.ahk", true,
     "P4-04_cross_repo_test.ahk", true,
-    "P4-05_workspace_config_test.ahk", true
+    "P4-05_workspace_config_test.ahk", true,
+    "P4-06_workspace_launcher_test.ahk", true
 )
 
 

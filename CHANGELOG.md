@@ -20,6 +20,10 @@
   (schema validation for `run`/`terminal`/`editor`/`browser`/`url`/`docker`
   steps, percentage & named zone-to-rect geometry, monitor selection with primary
   fallback). Tests in `tests/P4-05_workspace_config_test.ahk`.
+- P4-06: Workspace launcher & placement engine — `modules/workspace/Launcher.ahk`
+  (`wt.exe` tab/split-pane & browser command builders, pre-launch window snapshot
+  matching, stability + 500 ms re-apply placement, fault-isolated step execution).
+  Tests in `tests/P4-06_workspace_launcher_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 
