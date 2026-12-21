@@ -1,8 +1,14 @@
 # Logs
 *.log
 
-# Runtime state
+# Runtime state & build output
 %LOCALAPPDATA%/DevDeck/
+dist/
 
 # Temp
 *.tmp
+
+# Internal planning & agent files (kept locally only)
+docs/agent/
+docs/slices/
+modules/*/.gitkeep
