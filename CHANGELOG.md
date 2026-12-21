@@ -21,6 +21,9 @@
   (JSON -> TypeScript/Python/Go/Rust types with array shape merging & nullability,
   offline JWT decode, and Unix/ISO timestamp converter). Tests in
   `tests/P3-05_transforms_types_jwt_time_test.ahk`.
+- P3-06: ClipForge Utility Belt — `modules/clipforge/UtilityBelt.ahk` (live PCRE
+  regex tester, LCS unified line diff, 5-field cron explainer & next-N-runs).
+  Tests in `tests/P3-06_utility_belt_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 
