@@ -4,7 +4,7 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
 
 **Privacy:** DevDeck runs 100% locally offline with **zero telemetry, analytics, or ads**.
 
-## Features (v0.6)
+## Features (v1.0)
 
 - **Ports (`Ctrl+Alt+P`)**: Inspect listening TCP/UDP ports (IPv4 & IPv6) with owner process, parent chain, full command line, and automatic project-root attribution. Kill/kill-tree (with critical-process protection), open project folder, copy PID/port, or open in browser.
   - ![Ports overlay demo](docs/media/ports-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+P` opening Ports, filtering `:8123`, previewing the parent chain/cmdline, and opening the repo folder.)*

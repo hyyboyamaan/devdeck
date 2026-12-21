@@ -1,6 +1,8 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
+DEVDECK_VERSION := "1.0.0"
+
 ; Enforce 64-bit
 if (A_PtrSize != 8) {
     MsgBox("DevDeck requires AutoHotkey 64-bit.", "Error", "IconX")

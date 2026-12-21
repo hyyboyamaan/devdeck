@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-21
+
+### Added
+- P7-06: v1.0.0 release — set `DEVDECK_VERSION := "1.0.0"` in `devdeck.ahk`,
+  consolidated changelog, added `docs/release-1.0.md` release notes & launch
+  checklist, and verified all 54 slices.
 - P7-01: Settings UI — `core/SettingsUI.ahk` (module enable/disable, hotkey
   rebinding, shell & theme preferences, atomic `SaveGlobalConfig` preserving
   unknown keys). Tests in `tests/P7-01_settings_ui_test.ahk`.

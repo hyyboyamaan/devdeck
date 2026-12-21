@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P7-06",
+  "current_slice": null,
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 53,
-    "pending": 1,
+    "done": 54,
+    "pending": 0,
     "in_progress": 0,
     "blocked": 0
   },
@@ -601,10 +601,10 @@
       "title": "v1.0 release",
       "file": "docs/slices/P7-06_v1-0-release.md",
       "depends_on": ["P6-03", "P7-05"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "INDEX lists 'earlier phases'; v1.0 release, so it also depends on the P7-05 CI slice."
+      "notes": "Done 2026-12-21: DEVDECK_VERSION 1.0.0, docs/release-1.0.md, README.md + CHANGELOG.md 1.0.0 consolidated; 120/120 tests pass."
     }
   ]
 }
