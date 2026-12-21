@@ -4,7 +4,7 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
 
 **Privacy:** DevDeck runs 100% locally offline with **zero telemetry, analytics, or ads**.
 
-## Features (v0.4)
+## Features (v0.5)
 
 - **Ports (`Ctrl+Alt+P`)**: Inspect listening TCP/UDP ports (IPv4 & IPv6) with owner process, parent chain, full command line, and automatic project-root attribution. Kill/kill-tree (with critical-process protection), open project folder, copy PID/port, or open in browser.
   - ![Ports overlay demo](docs/media/ports-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+P` opening Ports, filtering `:8123`, previewing the parent chain/cmdline, and opening the repo folder.)*
@@ -16,6 +16,10 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
   - ![GitPulse overlay demo](docs/media/gitpulse-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+G` switching branches, previewing diff, and opening the cross-repo attention view.)*
 - **Workspace (`Ctrl+Alt+W`)**: One-key project environment launcher (`terminal`, `editor`, `browser`, `url`, `docker`, `run`) with DPI-aware multi-monitor zone placement, layout capture to `.devdeck.json`, recent workspaces, and graceful close.
   - ![Workspace overlay demo](docs/media/workspace-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+W` launching terminal + editor + browser cleanly into configured monitor zones.)*
+- **SnippetForge (`Ctrl+Alt+S`)**: VS Code `.code-snippets` & language-scoped snippet picker, clipboard-restoring expansion with `Tab`/`Shift+Tab`/`Esc` tab-stop navigation, prefix collision detection, and authoring from selection/clipboard.
+  - ![SnippetForge overlay demo](docs/media/snippetforge-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+S` expanding a multi-stop snippet and tabbing through placeholders.)*
+- **LogTail (`Ctrl+Alt+L`)**: Multi-source live file tailer with rotation/truncation detection, UTF-8/UTF-16 decoding, substring/regex/invert filtering across 50k lines, level detection, and timestamp jump.
+  - ![LogTail viewer demo](docs/media/logtail-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+L` tailing two log files, filtering `ERROR`, and copying matching lines.)*
 
 ## Requirements
 

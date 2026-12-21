@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-21
+
+### Added
+- P5-07: v0.5 release prep — wired `SnippetForgeModule` and `LogTailModule` into `devdeck.ahk`, updated `README.md` with SnippetForge and LogTail docs and GIF placeholders.
 - P5-01: SnippetForge VS Code snippet parser — `modules/snippetforge/SnippetParser.ahk`
   (JSONC `.code-snippets`/language file parsing, `$1`/`${1:default}`/`${1|a,b|}`/
   `$0`/mirrors/variables with `${VAR:default}`). Tests in

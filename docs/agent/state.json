@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-07",
+  "current_slice": "P6-01",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 44,
-    "pending": 10,
+    "done": 45,
+    "pending": 9,
     "in_progress": 0,
     "blocked": 0
   },
@@ -502,10 +502,10 @@
       "title": "v0.5 release prep",
       "file": "docs/slices/P5-07_v0-5-release-prep.md",
       "depends_on": ["P5-06"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Release gate: tag v0.5 after merge."
+      "notes": "Done 2026-12-21: devdeck.ahk wired with SnippetForgeModule and LogTailModule; README.md + CHANGELOG.md 0.5.0 updated."
     },
     {
       "id": "P6-01",

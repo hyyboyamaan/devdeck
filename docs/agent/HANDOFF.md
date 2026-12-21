@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P5-06 LogTail UI)
+Last updated: 2026-12-21 by session (P5-07 v0.5 release prep)
 ## Last completed task
-P5-06 LogTail UI: complete, 114/114 tests passing (50k filter in 78 ms).
+P5-07 v0.5 release prep: complete, 114/114 tests passing.
 ## Next task
-P5-07 v0.5 release prep (depends on P5-06).
+P6-01 Docs sources and cache (depends on P0-04).
