@@ -70,6 +70,7 @@
 #Include "P4-01_git_test.ahk"
 #Include "P4-02_ambient_widget_test.ahk"
 #Include "P4-03_gitpulse_actions_test.ahk"
+#Include "P4-04_cross_repo_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -111,7 +112,8 @@ wiredTests := Map(
     "P3-07_clipforge_test.ahk", true,
     "P4-01_git_test.ahk", true,
     "P4-02_ambient_widget_test.ahk", true,
-    "P4-03_gitpulse_actions_test.ahk", true
+    "P4-03_gitpulse_actions_test.ahk", true,
+    "P4-04_cross_repo_test.ahk", true
 )
 
 

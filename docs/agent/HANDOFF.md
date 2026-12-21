@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P4-03 GitPulse quick panel)
+Last updated: 2026-12-21 by session (P4-04 Cross-repo status)
 ## Last completed task
-P4-03 Quick panel actions: complete, 101/101 tests passing.
+P4-04 Cross-repo status: complete, 102/102 tests passing.
 ## Next task
-P4-04 Cross-repo status (depends on P4-01).
+P4-05 Workspace: model and config (depends on P0-09, P0-04).

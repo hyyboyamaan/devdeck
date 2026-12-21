@@ -6,6 +6,7 @@
 
 #Include "Git.ahk"
 #Include "AmbientWidget.ahk"
+#Include "CrossRepo.ahk"
 
 class GitPulseModule extends Module {
     static _DESTRUCTIVE_OPS := Map(

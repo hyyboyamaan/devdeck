@@ -12,6 +12,10 @@
   switch/create, commit with templates, push/pull/fetch, stash push/pop, diff
   preview, PR/remote links, and typed-CONFIRM guard for destructive ops). Tests
   in `tests/P4-03_gitpulse_actions_test.ahk`.
+- P4-04: Cross-repo status — `modules/gitpulse/CrossRepo.ahk` (repo root &
+  scan_dirs discovery, needs-attention sorting, concurrency-limited & cancellable
+  status scans, fetch all, open in terminal/editor). Tests in
+  `tests/P4-04_cross_repo_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 

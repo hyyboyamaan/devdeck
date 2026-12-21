@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P4-04",
+  "current_slice": "P4-05",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 33,
-    "pending": 21,
+    "done": 34,
+    "pending": 20,
     "in_progress": 0,
     "blocked": 0
   },
@@ -381,10 +381,10 @@
       "title": "Cross-repo status",
       "file": "docs/slices/P4-04_cross-repo-status.md",
       "depends_on": ["P4-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/gitpulse/CrossRepo.ahk + 20-repo fixture scan/attention/cancellation test; 102/102 tests pass."
     },
     {
       "id": "P4-05",
