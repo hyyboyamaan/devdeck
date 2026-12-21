@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-21
+
+### Added
+- P4-08: v0.4 release prep — wired `GitPulseModule`, `CrossRepoModule`, and `WorkspaceModule` into `devdeck.ahk`, updated `README.md` with GitPulse and Workspace docs and GIF placeholders.
 - P4-01: GitPulse Git service layer — `modules/gitpulse/Git.ahk` (`RepoRoot`,
   `Status` via `porcelain=v2`, `Branches`, `Stashes`, `LogSummary`, `Diff`,
   `BuildPrUrl` for GitHub/GitLab/Bitbucket/Azure DevOps, TTL cache). Tests in

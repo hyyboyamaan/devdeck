@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P4-08",
+  "current_slice": "P5-01",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 37,
-    "pending": 17,
+    "done": 38,
+    "pending": 16,
     "in_progress": 0,
     "blocked": 0
   },
@@ -425,10 +425,10 @@
       "title": "v0.4 release prep",
       "file": "docs/slices/P4-08_v0-4-release-prep.md",
       "depends_on": ["P4-07"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Release gate: tag v0.4 after merge."
+      "notes": "Done 2026-12-21: devdeck.ahk wired with GitPulseModule, CrossRepoModule, WorkspaceModule; README.md + CHANGELOG.md 0.4.0 updated."
     },
     {
       "id": "P5-01",
