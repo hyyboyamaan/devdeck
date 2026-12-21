@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P3-08",
+  "current_slice": "P4-01",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 29,
-    "pending": 25,
+    "done": 30,
+    "pending": 24,
     "in_progress": 0,
     "blocked": 0
   },
@@ -337,10 +337,10 @@
       "title": "v0.3 release prep",
       "file": "docs/slices/P3-08_v0-3-release-prep.md",
       "depends_on": ["P3-07"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Release gate: tag v0.3 after merge."
+      "notes": "Done 2026-12-21: devdeck.ahk wired with ClipForgeModule, README.md + CHANGELOG.md 0.3.0 updated."
     },
     {
       "id": "P4-01",

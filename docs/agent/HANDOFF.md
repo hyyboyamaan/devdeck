@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P3-07 ClipForge module)
+Last updated: 2026-12-21 by session (P3-08 v0.3 release prep)
 ## Last completed task
-P3-07 ClipForge module + paste-through: complete, 96/96 tests passing.
+P3-08 v0.3 release prep: complete, Phase 3 (ClipForge) complete.
 ## Next task
-P3-08 v0.3 release prep (depends on P3-07).
+P4-01 Git service layer (depends on P0-04, P1-02) — start of Phase 4 (GitPulse + Workspace, v0.4).

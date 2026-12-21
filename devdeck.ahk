@@ -25,9 +25,11 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4)
 
 #Include "modules\ports\Ports.ahk"
 #Include "modules\commanddeck\CommandDeck.ahk"
+#Include "modules\clipforge\ClipForge.ahk"
 
 Registry.Register(PortsModule())
 Registry.Register(CommandDeckModule())
+Registry.Register(ClipForgeModule())
 Registry.StartAll()
 
 Persistent

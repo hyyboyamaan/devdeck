@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-12-21
+
+### Added
+- P3-08: v0.3 release prep — wired `ClipForgeModule` into `devdeck.ahk`, updated `README.md` with ClipForge docs and GIF placeholder.
 - P3-01: ClipForge TransformRegistry & plugin format —
   `modules/clipforge/Registry.ahk`, `docs/writing-a-transform.md`, safe
   `SafeAccepts`/`SafeRun` wrappers, and user-transform loader. Tests in

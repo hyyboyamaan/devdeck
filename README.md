@@ -4,12 +4,14 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
 
 **Privacy:** DevDeck runs 100% locally offline with **zero telemetry, analytics, or ads**.
 
-## Features (v0.2)
+## Features (v0.3)
 
 - **Ports (`Ctrl+Alt+P`)**: Inspect listening TCP/UDP ports (IPv4 & IPv6) with owner process, parent chain, full command line, and automatic project-root attribution. Kill/kill-tree (with critical-process protection), open project folder, copy PID/port, or open in browser.
   - ![Ports overlay demo](docs/media/ports-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+P` opening Ports, filtering `:8123`, previewing the parent chain/cmdline, and opening the repo folder.)*
 - **CommandDeck (`Ctrl+Alt+C`)**: Discover and run project commands from `package.json` (npm/pnpm/yarn/bun + workspaces), `Makefile`, `justfile`, `docker-compose.yml`, `Procfile`, `pyproject.toml`, `tox.ini`, `.vscode/tasks.json`, and `.devdeck.json`, ranked by pin & frecency, and run in Windows Terminal, injected terminal, or background.
   - ![CommandDeck overlay demo](docs/media/commanddeck-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+C` inside VS Code/WT, filtering a script, and launching it in a new tab.)*
+- **ClipForge (`Ctrl+Alt+V`)**: Auto-detect clipboard formats (JSON, YAML, CSV, JWT, Base64, URL, timestamps, stack traces), transform, chain (`Ctrl+N`), paste-through, and open the Regex Tester / Unified Diff / Cron Explainer Utility Belt.
+  - ![ClipForge overlay demo](docs/media/clipforge-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+V` decoding Base64 -> JSON prettify -> paste-through.)*
 
 ## Requirements
 
