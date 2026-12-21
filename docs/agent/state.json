@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P1-02",
+  "current_slice": "P1-03",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 10,
-    "pending": 44,
+    "done": 11,
+    "pending": 43,
     "in_progress": 0,
     "blocked": 0
   },
@@ -128,10 +128,10 @@
       "title": "ContextDetect: terminals",
       "file": "docs/slices/P1-02_contextdetect-terminals.md",
       "depends_on": ["P0-05", "P1-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: core/Uia.ahk + core/ContextDetect.ahk + 4 tests in tests/P1-02_context_test.ahk + tests/manual/P1-02.md; 62/62 tests pass. Needs manual risk-gate matrix run (cmd, pwsh, Git Bash, Windows Terminal)."
     },
     {
       "id": "P1-03",

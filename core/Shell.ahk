@@ -23,35 +23,40 @@ class Shell {
     ; 1. READHOOKCWD - Read & validate hook-published cwd
     ; --------------------------------------------------------
     static ReadHookCwd(pid) {
+        return this.ReadHookInfo(pid).path
+    }
+
+    static ReadHookInfo(pid) {
+        empty := {path: "", timestampMs: 0}
         try {
             targetPid := Integer(pid)
         } catch {
-            return ""
+            return empty
         }
 
         if (targetPid <= 0)
-            return ""
+            return empty
 
         hookFile := this.CwdDir "\" targetPid ".txt"
         if !FileExist(hookFile)
-            return ""
+            return empty
 
         ; Reject if process is no longer alive.
         if !ProcessExist(targetPid) {
             try FileDelete(hookFile)
-            return ""
+            return empty
         }
 
         try {
             content := FileRead(hookFile, "UTF-8")
         } catch as e {
             Log.Warn("Shell.ReadHookCwd failed to read hook file", e.Message)
-            return ""
+            return empty
         }
 
         parsed := this.ParseHookContent(content)
         if (parsed.path = "")
-            return ""
+            return empty
 
         ; Reject if file predates the live process start time (PID reuse).
         proc := ProcInfo.Get(targetPid)
@@ -59,11 +64,11 @@ class Shell {
             procStartMs := this.FileTimeToUnixMs(proc.startTime)
             if this.IsStaleForStartTime(parsed.timestampMs, procStartMs) {
                 try FileDelete(hookFile)
-                return ""
+                return empty
             }
         }
 
-        return this._StripTrailingSlash(parsed.path)
+        return {path: this._StripTrailingSlash(parsed.path), timestampMs: parsed.timestampMs}
     }
 
     ; --------------------------------------------------------

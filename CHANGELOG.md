@@ -39,3 +39,8 @@
   and `cygpath -w`), `shell-integration/cmd-notes.md`, and `core/Shell.ahk`
   (`Shell.ReadHookCwd` with dead-PID and PID-reuse staleness checks). Tests in
   `tests/P1-01_shell_test.ahk`.
+- P1-02: Terminal context detection — `core/Uia.ahk` (isolated COM
+  `IUIAutomation` wrapper with 150 ms time budget) and `core/ContextDetect.ahk`
+  (`Context`, `ContextDetect.Capture` for cmd/PowerShell/Windows Terminal/conhost
+  with `shell-hook > peb > title > none`, multi-tab ambiguity reporting, and
+  `FindProjectRoot` marker walk-up). Tests in `tests/P1-02_context_test.ahk`.
