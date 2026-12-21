@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P3-03",
+  "current_slice": "P3-04",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 24,
-    "pending": 30,
+    "done": 25,
+    "pending": 29,
     "in_progress": 0,
     "blocked": 0
   },
@@ -282,10 +282,10 @@
       "title": "Transforms: encoding and text",
       "file": "docs/slices/P3-03_transforms-encoding-and-text.md",
       "depends_on": ["P3-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/clipforge/transforms/{Encoding,TextOps}.ahk + 2 tests; 88/88 tests pass."
     },
     {
       "id": "P3-04",

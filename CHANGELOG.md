@@ -9,6 +9,10 @@
   `docs/clipforge-detection.md` classifying 19+ formats (`json`, `jsonl`,
   `jwt`, `base64`, `csv`, `tsv`, `sql`, `xml`, `html`, `stack-trace`, etc.).
   Tests in `tests/P3-02_detector_test.ahk`.
+- P3-03: Encoding & text transforms — `modules/clipforge/transforms/{Encoding,TextOps}.ahk`
+  (Base64/Base64URL, URL, HTML, JSON/regex escape, BCrypt MD5/SHA1/SHA256/SHA512,
+  case conversions, line ops, and regex extractors). Tests in
+  `tests/P3-03_transforms_enc_text_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 
