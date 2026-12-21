@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P2-01",
+  "current_slice": "P2-02",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 15,
-    "pending": 39,
+    "done": 16,
+    "pending": 38,
     "in_progress": 0,
     "blocked": 0
   },
@@ -183,10 +183,10 @@
       "title": "Parser framework + package.json",
       "file": "docs/slices/P2-01_parser-framework-package-json.md",
       "depends_on": ["P0-03"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/commanddeck/parsers/{Parser,PackageJson}.ahk + 2 tests; 72/72 tests pass."
     },
     {
       "id": "P2-02",

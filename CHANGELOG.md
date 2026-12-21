@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+- P2-01: CommandDeck parser framework + `package.json` parser —
+  `modules/commanddeck/parsers/{Parser,PackageJson}.ahk` with lockfile-based
+  package-manager detection (`pnpm`, `yarn`, `bun`, `npm`), script order
+  preservation, and monorepo workspace expansion. Tests in
+  `tests/P2-01_parser_package_json_test.ahk`.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
