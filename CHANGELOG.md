@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+- P6-01: DocPeek sources & offline cache — `modules/docpeek/DocSources.ahk`
+  (project markdown heading indexer, DevDocs offline `index.json`/`db.json`
+  cache, MDN & `tldr` providers, language-aware ranking). Tests in
+  `tests/P6-01_doc_sources_test.ahk`.
 
 ## [0.5.0] - 2026-12-21
 

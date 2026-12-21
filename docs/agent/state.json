@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P6-01",
+  "current_slice": "P6-02",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 45,
-    "pending": 9,
+    "done": 46,
+    "pending": 8,
     "in_progress": 0,
     "blocked": 0
   },
@@ -513,10 +513,10 @@
       "title": "Docs sources and cache",
       "file": "docs/slices/P6-01_docs-sources-and-cache.md",
       "depends_on": ["P0-04"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/docpeek/DocSources.ahk + offline DevDocs cache, project docs & quiet degradation tests; 115/115 tests pass."
     },
     {
       "id": "P6-02",
