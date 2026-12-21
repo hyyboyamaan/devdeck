@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+- P3-01: ClipForge TransformRegistry & plugin format —
+  `modules/clipforge/Registry.ahk`, `docs/writing-a-transform.md`, safe
+  `SafeAccepts`/`SafeRun` wrappers, and user-transform loader. Tests in
+  `tests/P3-01_transform_registry_test.ahk`.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

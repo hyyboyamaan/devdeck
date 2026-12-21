@@ -60,6 +60,7 @@
 #Include "P2-04_parsers_py_tasks_test.ahk"
 #Include "P2-05_runner_test.ahk"
 #Include "P2-06_commanddeck_test.ahk"
+#Include "P3-01_transform_registry_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -91,7 +92,8 @@ wiredTests := Map(
     "P2-03_parsers_compose_procfile_test.ahk", true,
     "P2-04_parsers_py_tasks_test.ahk", true,
     "P2-05_runner_test.ahk", true,
-    "P2-06_commanddeck_test.ahk", true
+    "P2-06_commanddeck_test.ahk", true,
+    "P3-01_transform_registry_test.ahk", true
 )
 
 

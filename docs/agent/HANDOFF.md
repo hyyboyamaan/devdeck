@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P2-07 v0.2 release prep)
+Last updated: 2026-12-21 by session (P3-01 Transform registry)
 ## Last completed task
-P2-07 v0.2 release prep: complete, Phase 2 (CommandDeck) complete.
+P3-01 Transform registry and plugin format: complete, 84/84 tests passing.
 ## Next task
-P3-01 Transform registry and plugin format (depends on P0-08) — start of Phase 3 (ClipForge, v0.3).
+P3-02 Detection layer (depends on P3-01).
