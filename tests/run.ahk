@@ -49,6 +49,7 @@
 #Include "P0-07_overlay_test.ahk"
 #Include "P0-08_registry_test.ahk"
 #Include "P0-09_win_test.ahk"
+#Include "P1-01_shell_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -69,7 +70,8 @@ wiredTests := Map(
     "P0-06_fuzzy_test.ahk", true,
     "P0-07_overlay_test.ahk", true,
     "P0-08_registry_test.ahk", true,
-    "P0-09_win_test.ahk", true
+    "P0-09_win_test.ahk", true,
+    "P1-01_shell_test.ahk", true
 )
 
 

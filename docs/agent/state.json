@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P1-01",
+  "current_slice": "P1-02",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 9,
-    "pending": 45,
+    "done": 10,
+    "pending": 44,
     "in_progress": 0,
     "blocked": 0
   },
@@ -117,10 +117,10 @@
       "title": "Shell integration hooks (cwd publishing)",
       "file": "docs/slices/P1-01_shell-integration-hooks-cwd-publishing.md",
       "depends_on": ["P0-02"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "INDEX risk gate: after P0-05 + P1-01 + P1-02, manually verify cwd detection in cmd, PowerShell (hooked), Git Bash and Windows Terminal before building on top."
+      "notes": "Done 2026-12-21: shell-integration/{pwsh.ps1,bash.sh,cmd-notes.md} + core/Shell.ahk + 4 tests in tests/P1-01_shell_test.ahk + tests/manual/P1-01.md; 58/58 tests pass."
     },
     {
       "id": "P1-02",

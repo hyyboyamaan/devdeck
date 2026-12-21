@@ -33,3 +33,9 @@
   `core/Win.ahk` (`Monitors` with DPI, `MonitorForWindow`, `GetFrameMargins`,
   `MoveTo`, `WaitFor`, `GetTopLevelFromPoint`, class/exe/title helpers). Tests
   in `tests/P0-09_win_test.ahk`.
+- P1-01: Shell integration hooks — `shell-integration/pwsh.ps1` (prompt
+  wrapper, atomic cwd publishing, OSC 9;9, exit cleanup),
+  `shell-integration/bash.sh` (`PROMPT_COMMAND` hook using `/proc/$$/winpid`
+  and `cygpath -w`), `shell-integration/cmd-notes.md`, and `core/Shell.ahk`
+  (`Shell.ReadHookCwd` with dead-PID and PID-reuse staleness checks). Tests in
+  `tests/P1-01_shell_test.ahk`.
