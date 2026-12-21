@@ -1,10 +1,52 @@
 # DevDeck
 
-Developer overlays for Windows.
+Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite for Windows 10/11. Hotkey-summoned overlays share one UI shell, one context-detection engine, one process runner, and one config system.
 
-## Features
-- Lightweight, hotkey-summoned overlays.
-- Privacy-focused: no telemetry, no network.
+**Privacy:** DevDeck runs 100% locally offline with **zero telemetry, analytics, or ads**.
+
+## Features (v0.1)
+
+- **Ports (`Ctrl+Alt+P`)**: Inspect listening TCP/UDP ports (IPv4 & IPv6) with owner process, parent chain, full command line, and automatic project-root attribution. Kill/kill-tree (with critical-process protection), open project folder, copy PID/port, or open in browser.
+  - ![Ports overlay demo](docs/media/ports-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+P` opening Ports, filtering `:8123`, previewing the parent chain/cmdline, and opening the repo folder.)*
+
+## Requirements
+
+- Windows 10 (22H2+) or Windows 11
+- [AutoHotkey v2.0.x (64-bit)](https://www.autohotkey.com/) (`C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe`)
+
+## Quick Start
+
+1. Clone the repository:
+   ```powershell
+   git clone https://github.com/hyyboyamaan/devdeck.git
+   cd devdeck
+   ```
+2. Run DevDeck:
+   ```powershell
+   & "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" devdeck.ahk
+   ```
+3. *(Optional)* Enable PowerShell/Bash `cwd` hooks for accurate terminal working-directory detection — see [docs/cwd-detection.md](docs/cwd-detection.md).
+4. Press `Ctrl+Alt+P` to open **Ports**.
+
+## Configuration
+
+- Global config: `%APPDATA%\DevDeck\config.json` (JSON/JSONC)
+- Per-repo override: `<repoRoot>\.devdeck.json`
+- Logs & state: `%LOCALAPPDATA%\DevDeck\devdeck.log`
+
+## Running Tests
+
+```powershell
+& "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" /ErrorStdOut tests\run.ahk
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Working Directory Detection](docs/cwd-detection.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## License
-MIT
+
+[MIT](LICENSE)

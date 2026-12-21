@@ -7,12 +7,25 @@ if (A_PtrSize != 8) {
     ExitApp
 }
 
-; Tray menu
-A_TrayMenu.Delete()
-A_TrayMenu.Add("Exit", (*) => ExitApp())
-
-; Basic startup logic
 DllCall("SetThreadDpiAwarenessContext", "ptr", -4)
 
-; Keep running for tray icon
+#Include "lib\JSON.ahk"
+#Include "core\Json.ahk"
+#Include "core\Log.ahk"
+#Include "core\Config.ahk"
+#Include "core\Exec.ahk"
+#Include "core\ProcInfo.ahk"
+#Include "core\Fuzzy.ahk"
+#Include "core\Win.ahk"
+#Include "core\Shell.ahk"
+#Include "core\Uia.ahk"
+#Include "core\ContextDetect.ahk"
+#Include "core\Overlay.ahk"
+#Include "core\Registry.ahk"
+
+#Include "modules\ports\Ports.ahk"
+
+Registry.Register(PortsModule())
+Registry.StartAll()
+
 Persistent

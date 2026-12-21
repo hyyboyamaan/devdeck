@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.0] - 2026-12-21
+
+### Added
+- P1-06: v0.1 release prep — wired `devdeck.ahk` with `PortsModule`, added
+  `README.md`, `docs/architecture.md`, `docs/cwd-detection.md`,
+  `scripts/build.ps1`, and `.github/ISSUE_TEMPLATE/*`.
 - P0-01: Repo bootstrap.
 - P0-02: Core utilities — `core/Log.ahk` (rotating file log), `core/Json.ahk`
   (facade over vendored `lib/JSON.ahk`), `core/Config.ahk` (defaults < global
