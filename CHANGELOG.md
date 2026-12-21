@@ -44,3 +44,8 @@
   (`Context`, `ContextDetect.Capture` for cmd/PowerShell/Windows Terminal/conhost
   with `shell-hook > peb > title > none`, multi-tab ambiguity reporting, and
   `FindProjectRoot` marker walk-up). Tests in `tests/P1-02_context_test.ahk`.
+- P1-03: Editor & Explorer context detection — extended `core/ContextDetect.ahk`
+  with VS Code (`ParseVsCodeTitle` + integrated-terminal descendant shell
+  resolution), JetBrains (`ParseJetBrainsTitle`), Explorer (`Shell.Application`
+  COM `Document.Folder.Self.Path`), and `LanguageFromPath` extension mapping.
+  Tests in `tests/P1-03_context_editors_test.ahk`.

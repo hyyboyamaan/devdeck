@@ -66,6 +66,63 @@ class ContextDetect {
         "mintty.exe", true
     )
 
+    static _VSCODE_EXES := Map(
+        "code.exe", true,
+        "code - insiders.exe", true,
+        "vscodium.exe", true,
+        "cursor.exe", true
+    )
+
+    static _JETBRAINS_EXES := Map(
+        "idea64.exe", true,
+        "pycharm64.exe", true,
+        "webstorm64.exe", true,
+        "clion64.exe", true,
+        "goland64.exe", true,
+        "rider64.exe", true,
+        "rustrover64.exe", true,
+        "phpstorm64.exe", true,
+        "datagrip64.exe", true,
+        "rubymine64.exe", true
+    )
+
+    static _LANG_BY_EXT := Map(
+        "ahk", "ahk",
+        "ps1", "powershell",
+        "psm1", "powershell",
+        "py", "python",
+        "js", "javascript",
+        "mjs", "javascript",
+        "cjs", "javascript",
+        "jsx", "javascriptreact",
+        "ts", "typescript",
+        "tsx", "typescriptreact",
+        "json", "json",
+        "jsonc", "jsonc",
+        "md", "markdown",
+        "yml", "yaml",
+        "yaml", "yaml",
+        "toml", "toml",
+        "rs", "rust",
+        "go", "go",
+        "cs", "csharp",
+        "cpp", "cpp",
+        "cc", "cpp",
+        "cxx", "cpp",
+        "hpp", "cpp",
+        "c", "c",
+        "h", "c",
+        "java", "java",
+        "sh", "shellscript",
+        "bash", "shellscript",
+        "html", "html",
+        "htm", "html",
+        "css", "css",
+        "scss", "scss",
+        "sql", "sql",
+        "xml", "xml"
+    )
+
     ; --------------------------------------------------------
     ; 1. CAPTURE - Inspect foreground (or given) window
     ; --------------------------------------------------------
@@ -86,6 +143,17 @@ class ContextDetect {
             if (this.IsShellExe(exeLower) || this._TERMINAL_HOSTS.Has(exeLower)) {
                 ctx.kind := "terminal"
                 this._DetectTerminalContext(ctx, exeLower)
+            } else if (this._VSCODE_EXES.Has(exeLower)) {
+                ctx.kind := "editor"
+                ctx.editor := "vscode"
+                this._DetectVsCodeContext(ctx)
+            } else if (this._JETBRAINS_EXES.Has(exeLower)) {
+                ctx.kind := "editor"
+                ctx.editor := "jetbrains"
+                this._DetectJetBrainsContext(ctx)
+            } else if (exeLower = "explorer.exe") {
+                ctx.kind := "explorer"
+                this._DetectExplorerContext(ctx)
             }
 
             if (ctx.cwd != "")
@@ -218,8 +286,174 @@ class ContextDetect {
     }
 
     ; --------------------------------------------------------
+    ; 2B. EDITOR & EXPLORER RESOLUTION
+    ; --------------------------------------------------------
+    static _DetectVsCodeContext(ctx) {
+        parsed := this.ParseVsCodeTitle(ctx.title)
+        if (parsed.filePath != "") {
+            ctx.filePath := parsed.filePath
+            ctx.language := this.LanguageFromPath(parsed.filePath)
+        }
+
+        ; Look for integrated terminal shells among Code.exe descendants.
+        shells := this._FindDescendantShells(ctx.pid)
+        if (shells.Length >= 1) {
+            inspected := []
+            for s in shells
+                inspected.Push(this._InspectShellCandidate(s.pid, s.exe))
+
+            picked := this.PickTerminalCandidate(inspected)
+            if (!picked.ambiguous && IsObject(picked.candidate)) {
+                ctx.shellPid := picked.candidate.pid
+                if (picked.candidate.cwd != "") {
+                    ctx.cwd := picked.candidate.cwd
+                    ctx.cwdSource := picked.candidate.cwdSource
+                }
+            } else if (picked.ambiguous) {
+                ctx.candidates := picked.candidates
+                ctx.ambiguous := true
+            }
+        }
+
+        if (ctx.cwd = "" && parsed.workspace != "") {
+            if DirExist(parsed.workspace) {
+                ctx.cwd := this._StripTrailingSlash(parsed.workspace)
+                ctx.cwdSource := "editor-workspace"
+            }
+        }
+
+        if (ctx.cwd = "" && parsed.filePath != "" && InStr(parsed.filePath, "\")) {
+            SplitPath(parsed.filePath, , &dir)
+            if (dir != "" && DirExist(dir)) {
+                ctx.cwd := this._StripTrailingSlash(dir)
+                ctx.cwdSource := "editor-workspace"
+            }
+        }
+    }
+
+    static _DetectJetBrainsContext(ctx) {
+        parsed := this.ParseJetBrainsTitle(ctx.title)
+        if (parsed.filePath != "") {
+            ctx.filePath := parsed.filePath
+            ctx.language := this.LanguageFromPath(parsed.filePath)
+        }
+        if (parsed.workspacePath != "") {
+            ctx.cwd := this._StripTrailingSlash(parsed.workspacePath)
+            ctx.cwdSource := "editor-workspace"
+        }
+    }
+
+    static _DetectExplorerContext(ctx) {
+        try {
+            shellApp := ComObject("Shell.Application")
+            for win in shellApp.Windows {
+                try {
+                    if (win.HWND = ctx.hwnd) {
+                        path := win.Document.Folder.Self.Path
+                        if (path != "" && DirExist(path)) {
+                            ctx.cwd := this._StripTrailingSlash(path)
+                            ctx.cwdSource := "uia"
+                        }
+                        break
+                    }
+                }
+            }
+        } catch as e {
+            Log.Warn("ContextDetect Explorer COM lookup failed", e.Message)
+        }
+    }
+
+    static _FindDescendantShells(rootPid) {
+        all := ProcInfo.ListAll()
+        byParent := Map()
+        for entry in all {
+            if !byParent.Has(entry.ppid)
+                byParent[entry.ppid] := []
+            byParent[entry.ppid].Push(entry)
+        }
+
+        shells := []
+        queue := [rootPid]
+        visited := Map(rootPid, true)
+
+        while (queue.Length > 0) {
+            cur := queue.RemoveAt(1)
+            if !byParent.Has(cur)
+                continue
+            for child in byParent[cur] {
+                if visited.Has(child.pid)
+                    continue
+                visited[child.pid] := true
+                if this.IsShellExe(child.exe)
+                    shells.Push(child)
+                else
+                    queue.Push(child.pid)
+            }
+        }
+        return shells
+    }
+
+    ; --------------------------------------------------------
     ; 3. PURE HELPERS (unit-tested)
     ; --------------------------------------------------------
+    static LanguageFromPath(pathOrName) {
+        if (pathOrName = "")
+            return ""
+        SplitPath(pathOrName, , , &ext)
+        if (ext = "")
+            return ""
+        extLower := StrLower(ext)
+        return this._LANG_BY_EXT.Has(extLower) ? this._LANG_BY_EXT[extLower] : ""
+    }
+
+    static ParseVsCodeTitle(title) {
+        res := {filePath: "", workspace: ""}
+        if (title = "")
+            return res
+
+        clean := RegExReplace(title, "i)\s+-\s+(Visual Studio Code(\s+-\s+Insiders)?|VSCodium|Cursor)\s*$", "")
+        clean := RegExReplace(clean, "^[●•]\s+", "")
+        clean := Trim(clean)
+        if (clean = "")
+            return res
+
+        parts := StrSplit(clean, " - ")
+        if (parts.Length >= 2) {
+            ws := RegExReplace(Trim(parts[parts.Length]), "\s+\(Workspace\)$", "")
+            res.workspace := ws
+            res.filePath := Trim(parts[1])
+        } else {
+            if InStr(clean, ".") && !DirExist(clean)
+                res.filePath := clean
+            else
+                res.workspace := RegExReplace(clean, "\s+\(Workspace\)$", "")
+        }
+        return res
+    }
+
+    static ParseJetBrainsTitle(title) {
+        res := {workspace: "", workspacePath: "", filePath: ""}
+        if (title = "")
+            return res
+
+        ; Check for [C:\path\to\project] bracketed path
+        if RegExMatch(title, "\[([A-Za-z]:\\[^\[\]]+)\]", &m)
+            res.workspacePath := this._StripTrailingSlash(Trim(m[1]))
+
+        ; Split on en-dash (U+2013) or standard " - "
+        sep := InStr(title, " – ") ? " – " : " - "
+        parts := StrSplit(title, sep)
+        if (parts.Length >= 2) {
+            res.workspace := Trim(RegExReplace(parts[1], "\s*\[[^\]]+\]", ""))
+            lastPart := Trim(parts[parts.Length])
+            if InStr(lastPart, ".")
+                res.filePath := lastPart
+        } else {
+            res.workspace := Trim(RegExReplace(title, "\s*\[[^\]]+\]", ""))
+        }
+        return res
+    }
+
     static IsShellExe(exeName) {
         return this._SHELL_EXES.Has(StrLower(String(exeName)))
     }
