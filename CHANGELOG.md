@@ -20,6 +20,9 @@
 - P2-05: CommandDeck Runner — `modules/commanddeck/Runner.ahk` (`spawn`,
   `inject` with cwd guard & clipboard restore, and `background` modes across
   `pwsh`, `powershell`, `cmd`, and `bash`). Tests in `tests/P2-05_runner_test.ahk`.
+- P2-06: CommandDeck module — `modules/commanddeck/CommandDeck.ahk` (aggregates
+  all 7 parsers + `.devdeck.json`, pin/frecency ranking, project picker fallback).
+  Tests in `tests/P2-06_commanddeck_test.ahk`.
 
 ## [0.1.0] - 2026-12-21
 

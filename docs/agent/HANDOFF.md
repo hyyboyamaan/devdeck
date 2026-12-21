@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P2-05 CommandDeck Runner)
+Last updated: 2026-12-21 by session (P2-06 CommandDeck module)
 ## Last completed task
-P2-05 Runner: spawn into the right shell: complete, 80/80 tests passing.
+P2-06 CommandDeck module: complete, 82/82 tests passing.
 ## Next task
-P2-06 CommandDeck module (depends on P2-01..P2-05, P0-08).
+P2-07 v0.2 release prep (depends on P2-06).
