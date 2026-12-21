@@ -1,0 +1,4 @@
+* text=auto eol=crlf
+*.sh text eol=lf
+*.ahk text eol=crlf
+*.ps1 text eol=crlf

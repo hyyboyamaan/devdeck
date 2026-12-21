@@ -12,6 +12,9 @@
   isolation, `tests/manual/P7-03.md`). Tests in `tests/P7-03_resilience_test.ahk`.
 - P7-04: Compatibility matrix & docs — `docs/compatibility.md`, `SECURITY.md`,
   and updated `README.md` documentation links.
+- P7-05: CI & line endings — `.github/workflows/ci.yml` (runs AutoHotkey v2
+  `tests\run.ahk` on `windows-latest` and attaches `DevDeck-portable.zip` on
+  `v*` tags) and `.gitattributes`.
 
 ## [0.6.0] - 2026-12-21
 

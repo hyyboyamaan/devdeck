@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P7-05",
+  "current_slice": "P7-06",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 52,
-    "pending": 2,
+    "done": 53,
+    "pending": 1,
     "in_progress": 0,
     "blocked": 0
   },
@@ -590,10 +590,10 @@
       "title": "CI",
       "file": "docs/slices/P7-05_ci.md",
       "depends_on": ["P6-03"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "INDEX lists 'earlier phases'; encoded as the P6-03 release gate (INDEX rule 3). HANDOFF parking lot: .gitattributes and CI to run tests deferred to this slice."
+      "notes": "Done 2026-12-21: .github/workflows/ci.yml + .gitattributes added; 120/120 tests pass."
     },
     {
       "id": "P7-06",
