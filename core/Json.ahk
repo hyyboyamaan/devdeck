@@ -1,13 +1,42 @@
+
 #Requires AutoHotkey v2.0
 
-; JSON facade (slice P0-02). The parser/serializer is the vendored
-; lib/JSON.ahk (class JSON, thqby/ahk2_lib, MIT) — this file is the seam,
-; so the library can be swapped by changing the include in the entry point.
-; Call conventions are fixed here: objects parse to Maps; JSON true/false
-; become 1/0 (keepbooltype=false).
+; ============================================================
+; DEVDECK JSON FACADE
+; ============================================================
+;
+; Purpose:
+;   Provide a stable JSON interface independent of the
+;   underlying JSON implementation.
+;
+; Backend:
+;   lib/JSON.ahk
+;   thqby/ahk2_lib (MIT)
+;
+; Public API:
+;   Json_Parse(text)
+;   Json_Stringify(obj)
+;
+; Conventions:
+;   - JSON objects deserialize into Maps.
+;   - JSON arrays deserialize into Arrays.
+;   - JSON true/false deserialize into 1/0.
+;
+; ============================================================
+
+
+; ------------------------------------------------------------
+; 1. JSON PARSING
+; ------------------------------------------------------------
+
 Json_Parse(text) {
     return JSON.parse(text, false, true)
 }
+
+
+; ------------------------------------------------------------
+; 2. JSON SERIALIZATION
+; ------------------------------------------------------------
 
 Json_Stringify(obj) {
     return JSON.stringify(obj)

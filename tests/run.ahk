@@ -1,15 +1,203 @@
+
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-; Non-interactive: uncaught errors print to stderr, never a modal box.
 #ErrorStdOut
 
-; Single entry point includes everything, in dependency order.
+; ============================================================
+; TEST RUNNER
+; ============================================================
+; Responsibilities:
+;   1. Load dependencies in deterministic order.
+;   2. Register test files at compile time.
+;   3. Parse and validate command-line arguments.
+;   4. Detect test files that have not been wired.
+;   5. Execute the test harness.
+;   6. Return a meaningful process exit code.
+;
+; Exit codes:
+;   0 = All tests passed.
+;   1 = One or more tests failed.
+;   2 = Invalid arguments or runner initialization failure.
+;
+; ============================================================
+
+
+; ------------------------------------------------------------
+; 1. DEPENDENCIES
+; ------------------------------------------------------------
+
 #Include "..\lib\JSON.ahk"
 #Include "..\core\Json.ahk"
 #Include "..\core\Log.ahk"
 #Include "..\core\Config.ahk"
+
 #Include "harness.ahk"
+
+
+; ------------------------------------------------------------
+; 2. TEST REGISTRATION
+; ------------------------------------------------------------
+; AHK #Include directives are compile-time declarations.
+; Every test file must be explicitly included here.
+;
+; Keep the wiredTests map below synchronized with this list.
 
 #Include "P0-02_test.ahk"
 
-ExitApp(0)
+
+; ------------------------------------------------------------
+; 3. CONFIGURATION
+; ------------------------------------------------------------
+
+EXIT_SUCCESS := 0
+EXIT_FAILURE := 1
+EXIT_ARGUMENT_ERROR := 2
+
+; Expected test files.
+; Map provides efficient expected O(1) membership lookup.
+
+wiredTests := Map(
+    "P0-02_test.ahk", true
+)
+
+
+; ------------------------------------------------------------
+; 4. COMMAND-LINE ARGUMENT PARSING
+; ------------------------------------------------------------
+
+ParseArguments(args) {
+    options := {
+        filter: ""
+    }
+
+    i := 1
+
+    while (i <= args.Length) {
+        arg := args[i]
+
+        switch arg {
+            case "--filter":
+                if (i >= args.Length) {
+                    throw Error("--filter requires a test-name substring.")
+                }
+
+                if (args[i + 1] = "") {
+                    throw Error("--filter cannot have an empty value.")
+                }
+
+                options.filter := args[i + 1]
+                i += 2
+                continue
+
+            default:
+                throw Error("Unknown argument: " arg)
+        }
+    }
+
+    return options
+}
+
+
+; ------------------------------------------------------------
+; 5. TEST DISCOVERY
+; ------------------------------------------------------------
+
+DiscoverUnwiredTests(directory, registeredTests) {
+    warnings := []
+
+    try {
+        Loop Files, directory "\*_test.ahk", "F" {
+            fileName := A_LoopFileName
+
+            if !registeredTests.Has(fileName) {
+                warnings.Push(fileName)
+            }
+        }
+    }
+    catch as err {
+        FileAppend(
+            "WARN: Test-file discovery failed: "
+            err.Message "`n",
+            "*"
+        )
+    }
+
+    return warnings
+}
+
+
+; ------------------------------------------------------------
+; 6. MAIN EXECUTION
+; ------------------------------------------------------------
+
+Main() {
+    global wiredTests
+    global EXIT_SUCCESS
+    global EXIT_FAILURE
+    global EXIT_ARGUMENT_ERROR
+
+    ; Parse command-line arguments.
+
+    try {
+        options := ParseArguments(A_Args)
+    }
+    catch as err {
+        FileAppend(
+            "ERROR: " err.Message "`n",
+            "*"
+        )
+
+        FileAppend(
+            "Usage: run.ahk [--filter <substring>]`n",
+            "*"
+        )
+
+        return EXIT_ARGUMENT_ERROR
+    }
+
+    ; Apply harness configuration.
+
+    Harness.filter := options.filter
+
+    ; Discover test files that are not registered.
+
+    unwiredTests := DiscoverUnwiredTests(
+        A_ScriptDir,
+        wiredTests
+    )
+
+    for fileName in unwiredTests {
+        FileAppend(
+            "WARN: Unwired test file: " fileName
+            " (add its #Include directive and register it in wiredTests)`n",
+            "*"
+        )
+    }
+
+    ; Execute registered tests.
+
+    try {
+        failCount := Harness.RunAll()
+    }
+    catch as err {
+        FileAppend(
+            "FATAL: Test harness execution failed: "
+            err.Message "`n",
+            "*"
+        )
+
+        return EXIT_FAILURE
+    }
+
+    ; Determine process exit status.
+
+    return failCount ? EXIT_FAILURE : EXIT_SUCCESS
+}
+
+
+; ------------------------------------------------------------
+; 7. ENTRY POINT
+; ------------------------------------------------------------
+
+exitCode := Main()
+ExitApp(exitCode)

@@ -1,81 +1,204 @@
+
 #Requires AutoHotkey v2.0
 
-; Assumes Json.ahk and Log.ahk are already included (single entry point includes everything).
+; ============================================================
+; DEVDECK CONFIGURATION MODULE
+; ============================================================
+;
+; Configuration precedence (lowest to highest):
+;
+;   1. Defaults
+;   2. Global:  %APPDATA%\DevDeck\config.json
+;   3. Project: <projectRoot>\.devdeck.json
+;
+; Features:
+;   - Recursive Map merging
+;   - Array replacement
+;   - Safe JSON loading
+;   - Independent configuration instances
+;   - Minimal unnecessary allocations
+;   - Centralized project-path resolution
+;
+; Dependencies:
+;   Json.ahk
+;   Log.ahk
+;
+; ============================================================
 
-; Config: defaults < global (%APPDATA%\DevDeck\config.json) < project (<root>\.devdeck.json).
 class Config {
+
     static GlobalPath := A_AppData "\DevDeck\config.json"
 
+
+    ; --------------------------------------------------------
+    ; 1. DEFAULT CONFIGURATION
+    ; --------------------------------------------------------
+
     static Defaults() {
+        ; Returns a fresh Map on every invocation.
+        ; Therefore, no DeepCopy() is necessary.
+
         return Map(
             "theme", "system",
             "show_tray_icon", true,
-            "run_elevated", false,
+            "run_elevated", false
         )
     }
 
+
+    ; --------------------------------------------------------
+    ; 2. GLOBAL CONFIGURATION
+    ; --------------------------------------------------------
+
     static Global() {
-        merged := this.DeepCopy(this.Defaults())
-        this.Merge(merged, this.ReadFile(this.GlobalPath))
-        return merged
+        config := this.Defaults()
+
+        this.Merge(
+            config,
+            this.ReadFile(this.GlobalPath)
+        )
+
+        return config
     }
+
+
+    ; --------------------------------------------------------
+    ; 3. PROJECT CONFIGURATION
+    ; --------------------------------------------------------
 
     static ForProject(projectRoot) {
-        merged := this.Global()
-        path := RTrim(projectRoot, "\/") "\.devdeck.json"
-        this.Merge(merged, this.ReadFile(path))
-        return merged
+        config := this.Global()
+
+        if (projectRoot = "")
+            return config
+
+        projectPath := this.ProjectPath(projectRoot)
+
+        this.Merge(
+            config,
+            this.ReadFile(projectPath)
+        )
+
+        return config
     }
+
+
+    ; --------------------------------------------------------
+    ; 4. MODULE CONFIGURATION
+    ; --------------------------------------------------------
 
     static Module(name, projectRoot := "") {
-        merged := this.Global()
-        if projectRoot != "" {
-            path := RTrim(projectRoot, "\/") "\.devdeck.json"
-            this.Merge(merged, this.ReadFile(path))
-        }
-        ; module config lives under a top-level key matching the module name
-        mod := merged.Has(name) && merged[name] is Map ? merged[name] : Map()
-        return mod
+        ; Reuse the existing configuration pipeline.
+
+        config := projectRoot = ""
+            ? this.Global()
+            : this.ForProject(projectRoot)
+
+        ; Return the requested module configuration.
+
+        if (config.Has(name) && config[name] is Map)
+            return config[name]
+
+        return Map()
     }
+
+
+    ; --------------------------------------------------------
+    ; 5. PROJECT PATH RESOLUTION
+    ; --------------------------------------------------------
+
+    static ProjectPath(projectRoot) {
+        return RTrim(projectRoot, "\/") "\.devdeck.json"
+    }
+
+
+    ; --------------------------------------------------------
+    ; 6. JSON FILE LOADING
+    ; --------------------------------------------------------
 
     static ReadFile(path) {
+
         if !FileExist(path)
             return Map()
+
         try {
-            text := FileRead(path, "UTF-8")
-            result := Json_Parse(text)
-            if result is Map
+            content := FileRead(path, "UTF-8")
+
+            result := Json_Parse(content)
+
+            if (result is Map)
                 return result
-            Log.Error("Config root is not an object: " path)
-            return Map()
+
+            Log.Error(
+                "Config root is not an object: " path
+            )
+
         } catch as e {
-            Log.Error("Invalid JSON in " path ": " e.Message)
-            return Map()
+            Log.Error(
+                "Invalid JSON in " path ": " e.Message
+            )
         }
+
+        return Map()
     }
+
+
+    ; --------------------------------------------------------
+    ; 7. RECURSIVE CONFIGURATION MERGING
+    ; --------------------------------------------------------
 
     static Merge(target, source) {
-        for k, v in source {
-            if v is Map && target.Has(k) && target[k] is Map
-                this.Merge(target[k], v)
-            else
-                target[k] := v
+
+        for key, value in source {
+
+            ; Recursively merge nested objects when both
+            ; the existing and incoming values are Maps.
+
+            if (
+                value is Map
+                && target.Has(key)
+                && target[key] is Map
+            ) {
+                this.Merge(target[key], value)
+            }
+            else {
+                ; Replace scalar values, arrays, or values
+                ; whose existing types do not match.
+
+                target[key] := value
+            }
         }
+
+        return target
     }
 
+
+    ; --------------------------------------------------------
+    ; 8. DEEP COPY UTILITY
+    ; --------------------------------------------------------
+    ; Retained for compatibility with potential existing
+    ; callers. Not needed by the configuration pipeline.
+
     static DeepCopy(obj) {
-        if obj is Map {
+
+        if (obj is Map) {
             copy := Map()
-            for k, v in obj
-                copy[k] := this.DeepCopy(v)
+
+            for key, value in obj
+                copy[key] := this.DeepCopy(value)
+
             return copy
         }
-        if obj is Array {
+
+        if (obj is Array) {
             copy := []
-            for v in obj
-                copy.Push(this.DeepCopy(v))
+
+            for value in obj
+                copy.Push(this.DeepCopy(value))
+
             return copy
         }
+
         return obj
     }
 }

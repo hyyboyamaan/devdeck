@@ -8,14 +8,14 @@ class Log {
 
     static Write(level, msg, extra?) {
         try {
-            this.Rotate()
-            Dir := this.LogFile
-            SplitPath(Dir, , &dir)
+            SplitPath(this.LogFile, , &dir)
             if !DirExist(dir)
                 DirCreate(dir)
-            entry := Format("{1:yyyy-MM-dd HH:mm:ss} [{2}] {3}", A_Now, level, msg)
+            timestamp := FormatTime(A_Now, "yyyy-MM-dd HH:mm:ss")
+            entry := timestamp " [" level "] " String(msg)
             if IsSet(extra) && extra != ""
                 entry .= " " String(extra)
+            this.Rotate()
             FileAppend(entry "`r`n", this.LogFile, "UTF-8")
         } catch as e {
             ; Never let logging break the app; fall back to stderr.
@@ -24,47 +24,44 @@ class Log {
     }
 
     static Debug(msg, extra?) {
-        if !IsSet(extra)
-            return this.Write("DBG", msg)
-        this.Write("DBG", msg, extra)
+        this.Write("DBG", msg, extra?)
     }
 
     static Info(msg, extra?) {
-        if !IsSet(extra)
-            return this.Write("INF", msg)
-        this.Write("INF", msg, extra)
+        this.Write("INF", msg, extra?)
     }
 
     static Warn(msg, extra?) {
-        if !IsSet(extra)
-            return this.Write("WRN", msg)
-        this.Write("WRN", msg, extra)
+        this.Write("WRN", msg, extra?)
     }
 
     static Error(msg, extra?) {
-        if !IsSet(extra)
-            return this.Write("ERR", msg)
-        this.Write("ERR", msg, extra)
+        this.Write("ERR", msg, extra?)
     }
 
     static Rotate() {
         if !FileExist(this.LogFile)
             return
-        size := 0
-        try
+        if (this.MaxBytes <= 0 || this.Keep < 1)
+            return
+        try {
             size := FileGetSize(this.LogFile)
-        catch {
+        } catch {
             return
         }
-        if size < this.MaxBytes
+        if (size < this.MaxBytes)
             return
         ; Shift .1 -> .2 -> .3 (drop the oldest), then current log -> .1.
-        i := 1
-        while i < this.Keep {
-            if FileExist(this.LogFile "." i)
-                FileMove(this.LogFile "." i, this.LogFile "." (i + 1), 1)
-            i++
+        try {
+            i := this.Keep - 1
+            while (i >= 1) {
+                if FileExist(this.LogFile "." i)
+                    FileMove(this.LogFile "." i, this.LogFile "." (i + 1), 1)
+                i--
+            }
+            FileMove(this.LogFile, this.LogFile ".1", 1)
+        } catch as e {
+            try FileAppend("Log rotation error: " e.Message "`n", "*")
         }
-        FileMove(this.LogFile, this.LogFile ".1", 1)
     }
 }
