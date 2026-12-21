@@ -5,6 +5,10 @@
   (JSONC `.code-snippets`/language file parsing, `$1`/`${1:default}`/`${1|a,b|}`/
   `$0`/mirrors/variables with `${VAR:default}`). Tests in
   `tests/P5-01_snippet_parser_test.ahk`.
+- P5-02: Snippet sources & language scope — `modules/snippetforge/SnippetSources.ahk`
+  (loads VS Code user, `.vscode/*.code-snippets`, and DevDeck snippet dirs,
+  filters by `Context.language`, indexes by prefix). Tests in
+  `tests/P5-02_snippet_sources_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 
