@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P2-04",
+  "current_slice": "P2-05",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 18,
-    "pending": 36,
+    "done": 19,
+    "pending": 35,
     "in_progress": 0,
     "blocked": 0
   },
@@ -216,10 +216,10 @@
       "title": "Parsers: pyproject, tasks.json, poetry/hatch/PDM scripts",
       "file": "docs/slices/P2-04_parsers-pyproject-tasks-json-poetry-hatch-pdm-scripts.md",
       "depends_on": ["P2-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/commanddeck/parsers/{Pyproject,VsCodeTasks}.ahk + 2 tests; 78/78 tests pass."
     },
     {
       "id": "P2-05",

@@ -13,6 +13,10 @@
 - P2-03: `docker-compose` (restricted YAML subset) and `Procfile` parsers —
   `modules/commanddeck/parsers/{DockerCompose,Procfile}.ahk`. Tests in
   `tests/P2-03_parsers_compose_procfile_test.ahk`.
+- P2-04: `pyproject.toml`, `tox.ini`, and `.vscode/tasks.json` parsers —
+  `modules/commanddeck/parsers/{Pyproject,VsCodeTasks}.ahk` with uv/poetry/pdm/hatch
+  runner detection and `${workspaceFolder}` substitution. Tests in
+  `tests/P2-04_parsers_py_tasks_test.ahk`.
 
 ## [0.1.0] - 2026-12-21
 
