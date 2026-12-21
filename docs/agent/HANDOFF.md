@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P6-02 WebView2 overlay)
+Last updated: 2026-12-21 by session (P6-03 DocPeek module & v0.6.0 release prep)
 ## Last completed task
-P6-02 WebView2 overlay: complete, 116/116 tests passing.
+P6-03 DocPeek module: complete, 117/117 tests passing.
 ## Next task
-P6-03 DocPeek module & v0.6 release prep (depends on P6-02).
+P7-01 Settings UI (depends on P6-03).

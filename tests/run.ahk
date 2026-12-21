@@ -81,12 +81,12 @@
 #Include "..\modules\logtail\LogTail.ahk"
 #Include "P5-03_expander_test.ahk"
 #Include "P5-04_snippetforge_test.ahk"
-#Include "..\modules\docpeek\DocSources.ahk"
-#Include "..\modules\docpeek\WebViewHost.ahk"
+#Include "..\modules\docpeek\DocPeek.ahk"
 #Include "P5-05_logtail_engine_test.ahk"
 #Include "P5-06_logtail_ui_test.ahk"
 #Include "P6-01_doc_sources_test.ahk"
 #Include "P6-02_webview2_test.ahk"
+#Include "P6-03_docpeek_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -140,7 +140,8 @@ wiredTests := Map(
     "P5-05_logtail_engine_test.ahk", true,
     "P5-06_logtail_ui_test.ahk", true,
     "P6-01_doc_sources_test.ahk", true,
-    "P6-02_webview2_test.ahk", true
+    "P6-02_webview2_test.ahk", true,
+    "P6-03_docpeek_test.ahk", true
 )
 
 

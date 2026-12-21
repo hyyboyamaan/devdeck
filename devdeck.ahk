@@ -30,6 +30,7 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4)
 #Include "modules\workspace\Workspace.ahk"
 #Include "modules\snippetforge\SnippetForge.ahk"
 #Include "modules\logtail\LogTail.ahk"
+#Include "modules\docpeek\DocPeek.ahk"
 
 Registry.Register(PortsModule())
 Registry.Register(CommandDeckModule())
@@ -39,6 +40,7 @@ Registry.Register(CrossRepoModule())
 Registry.Register(WorkspaceModule())
 Registry.Register(SnippetForgeModule())
 Registry.Register(LogTailModule())
+Registry.Register(DocPeekModule())
 Registry.StartAll()
 
 Persistent

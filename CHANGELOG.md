@@ -1,6 +1,14 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-21
+
+### Added
+- P6-03: DocPeek module & v0.6 release prep — `modules/docpeek/DocPeek.ahk`
+  (selection-to-query capture, open/preview/copy URL/copy code block/insert
+  snippet actions, per-language source memory), wired `DocPeekModule` into
+  `devdeck.ahk`, updated `README.md`. Tests in `tests/P6-03_docpeek_test.ahk`.
 - P6-01: DocPeek sources & offline cache — `modules/docpeek/DocSources.ahk`
   (project markdown heading indexer, DevDocs offline `index.json`/`db.json`
   cache, MDN & `tldr` providers, language-aware ranking). Tests in

@@ -4,7 +4,7 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
 
 **Privacy:** DevDeck runs 100% locally offline with **zero telemetry, analytics, or ads**.
 
-## Features (v0.5)
+## Features (v0.6)
 
 - **Ports (`Ctrl+Alt+P`)**: Inspect listening TCP/UDP ports (IPv4 & IPv6) with owner process, parent chain, full command line, and automatic project-root attribution. Kill/kill-tree (with critical-process protection), open project folder, copy PID/port, or open in browser.
   - ![Ports overlay demo](docs/media/ports-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+P` opening Ports, filtering `:8123`, previewing the parent chain/cmdline, and opening the repo folder.)*
@@ -20,6 +20,8 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
   - ![SnippetForge overlay demo](docs/media/snippetforge-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+S` expanding a multi-stop snippet and tabbing through placeholders.)*
 - **LogTail (`Ctrl+Alt+L`)**: Multi-source live file tailer with rotation/truncation detection, UTF-8/UTF-16 decoding, substring/regex/invert filtering across 50k lines, level detection, and timestamp jump.
   - ![LogTail viewer demo](docs/media/logtail-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+L` tailing two log files, filtering `ERROR`, and copying matching lines.)*
+- **DocPeek (`Ctrl+Alt+D`)**: Search project markdown docs, offline DevDocs cache, MDN, and `tldr` from selected text or prompt; open in browser, preview in split pane, copy URL/code block, or insert example snippet directly into the editor.
+  - ![DocPeek overlay demo](docs/media/docpeek-demo.gif) *(Placeholder: 5s GIF showing `Ctrl+Alt+D` looking up `asyncio.gather` and inserting the code block without leaving the editor.)*
 
 ## Requirements
 
