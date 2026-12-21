@@ -55,6 +55,7 @@
 #Include "P1-04_ports_collector_test.ahk"
 #Include "P1-05_ports_module_test.ahk"
 #Include "P2-01_parser_package_json_test.ahk"
+#Include "P2-02_parsers_make_just_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -81,7 +82,8 @@ wiredTests := Map(
     "P1-03_context_editors_test.ahk", true,
     "P1-04_ports_collector_test.ahk", true,
     "P1-05_ports_module_test.ahk", true,
-    "P2-01_parser_package_json_test.ahk", true
+    "P2-01_parser_package_json_test.ahk", true,
+    "P2-02_parsers_make_just_test.ahk", true
 )
 
 

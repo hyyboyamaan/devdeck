@@ -6,6 +6,10 @@
   package-manager detection (`pnpm`, `yarn`, `bun`, `npm`), script order
   preservation, and monorepo workspace expansion. Tests in
   `tests/P2-01_parser_package_json_test.ahk`.
+- P2-02: `Makefile` and `justfile` parsers —
+  `modules/commanddeck/parsers/{Makefile,Justfile}.ahk` supporting `##` doc
+  comments, recipe parameters, and ignoring `.PHONY`/pattern/variable lines.
+  Tests in `tests/P2-02_parsers_make_just_test.ahk`.
 
 ## [0.1.0] - 2026-12-21
 
