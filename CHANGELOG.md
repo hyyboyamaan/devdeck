@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+- P4-01: GitPulse Git service layer — `modules/gitpulse/Git.ahk` (`RepoRoot`,
+  `Status` via `porcelain=v2`, `Branches`, `Stashes`, `LogSummary`, `Diff`,
+  `BuildPrUrl` for GitHub/GitLab/Bitbucket/Azure DevOps, TTL cache). Tests in
+  `tests/P4-01_git_test.ahk`.
+
 ## [0.3.0] - 2026-12-21
 
 ### Added

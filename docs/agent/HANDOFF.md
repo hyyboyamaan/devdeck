@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P3-08 v0.3 release prep)
+Last updated: 2026-12-21 by session (P4-01 Git service layer)
 ## Last completed task
-P3-08 v0.3 release prep: complete, Phase 3 (ClipForge) complete.
+P4-01 Git service layer: complete, 98/98 tests passing.
 ## Next task
-P4-01 Git service layer (depends on P0-04, P1-02) — start of Phase 4 (GitPulse + Workspace, v0.4).
+P4-02 Ambient widget (depends on P4-01, P1-02).
