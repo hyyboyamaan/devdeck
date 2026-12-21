@@ -130,10 +130,21 @@ class Assert {
 
 class Harness {
     static tests := []
+
+    ; Index for ordinary, nonnumeric string test names.
+    ; Map's default string-key comparison is case-insensitive.
+    static nameIndex := Map()
+
     static filter := ""
     static current := ""
     static lastError := ""
     static loaded := false
+
+    ; Numeric-like strings and non-string names retain
+    ; the original equality-based duplicate check.
+    static _CanIndexName(name) {
+        return Type(name) = "String" && !IsNumber(name)
+    }
 
     static Register(name, fn) {
         if this.loaded
@@ -142,15 +153,28 @@ class Harness {
         if !(fn is Func || fn is Closure)
             throw TypeError("Test callback must be callable.")
 
-        for test in this.tests {
-            if test["name"] = name
+        ; Fast path for ordinary string test names.
+        if this._CanIndexName(name) {
+            if this.nameIndex.Has(name)
                 throw Error("Duplicate test name: " name)
+        } else {
+            ; Compatibility path: preserve original AHK
+            ; equality semantics for unusual name values.
+            for test in this.tests {
+                if test["name"] = name
+                    throw Error("Duplicate test name: " name)
+            }
         }
 
+        ; Preserve original registration order and structure.
         this.tests.Push(Map(
             "name", name,
             "fn", fn
         ))
+
+        ; Update index after successful registration.
+        if this._CanIndexName(name)
+            this.nameIndex[name] := true
     }
 
     static RunAll() {

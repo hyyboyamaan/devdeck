@@ -6,3 +6,30 @@
   (facade over vendored `lib/JSON.ahk`), `core/Config.ahk` (defaults < global
   < project merge, JSONC-tolerant, never crashes on bad input). Test suite in
   `tests/P0-02_test.ahk`.
+- P0-03: Test harness — `tests/harness.ahk` and `tests/run.ahk` with `--filter`
+  and unwired-file discovery.
+- P0-04: Process runner — `core/Exec.ahk` (`Exec.Capture` and `Exec.Spawn`
+  via `CreateProcessW`, `CREATE_NO_WINDOW`, timeout/kill, UTF-8/custom
+  encoding, `cwd`/`env`/`stdin` options). Tests in `tests/P0-04_exec_test.ahk`.
+- P0-05: Native process inspection — `core/ProcInfo.ahk` (`Get`, `Parents`,
+  `Children`, `ListAll`, `Kill` with 64-bit and 32-bit WOW64 PEB inspection
+  and graceful access-denied handling). Tests in `tests/P0-05_procinfo_test.ahk`.
+- P0-06: Fuzzy matcher — `core/Fuzzy.ahk` (`Fuzzy.Score` and `Fuzzy.Filter`
+  with word-start, camelCase, path-separator, consecutive, smart-case, and
+  optional `title > subtitle` multi-field weighting; < 50 ms on 5k items).
+  Tests in `tests/P0-06_fuzzy_test.ahk`.
+- P0-07: Overlay shell UI — `core/Overlay.ahk` (`Item` and `Overlay.Show/Hide`
+  with borderless always-on-top GUI, debounced fuzzy filtering, 200-row cap,
+  keyboard navigation, `Ctrl+K` action menu, preview pane, focus restore,
+  monitor/DPI-aware centering, and best-effort dark/light mode). Tests in
+  `tests/P0-07_overlay_test.ahk` and demo in `tests/manual/overlay_demo.ahk`.
+- P0-08: Module registry and tray — `core/Registry.ahk` (`Module` base class,
+  `Registry.Register/StartAll`, config-driven hotkey binding with override and
+  disable, conflict detection logged and notified once, tray menu with
+  modules, Open config, Open log folder, Reload, Exit). Tests in
+  `tests/P0-08_registry_test.ahk` and demo in `tests/manual/registry_hello_demo.ahk`.
+- P0-09: Window & monitor helpers — `core/WinGeom.ahk` (pure geometry:
+  `ZoneToRect`, `ClipToWorkArea`, `ApplyBorderMargins`, `PickMonitor`) and
+  `core/Win.ahk` (`Monitors` with DPI, `MonitorForWindow`, `GetFrameMargins`,
+  `MoveTo`, `WaitFor`, `GetTopLevelFromPoint`, class/exe/title helpers). Tests
+  in `tests/P0-09_win_test.ahk`.

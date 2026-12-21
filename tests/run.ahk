@@ -43,6 +43,12 @@
 ; Keep the wiredTests map below synchronized with this list.
 
 #Include "P0-02_test.ahk"
+#Include "P0-04_exec_test.ahk"
+#Include "P0-05_procinfo_test.ahk"
+#Include "P0-06_fuzzy_test.ahk"
+#Include "P0-07_overlay_test.ahk"
+#Include "P0-08_registry_test.ahk"
+#Include "P0-09_win_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -57,7 +63,13 @@ EXIT_ARGUMENT_ERROR := 2
 ; Map provides efficient expected O(1) membership lookup.
 
 wiredTests := Map(
-    "P0-02_test.ahk", true
+    "P0-02_test.ahk", true,
+    "P0-04_exec_test.ahk", true,
+    "P0-05_procinfo_test.ahk", true,
+    "P0-06_fuzzy_test.ahk", true,
+    "P0-07_overlay_test.ahk", true,
+    "P0-08_registry_test.ahk", true,
+    "P0-09_win_test.ahk", true
 )
 
 
