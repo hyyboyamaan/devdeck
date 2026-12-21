@@ -24,8 +24,10 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4)
 #Include "core\Registry.ahk"
 
 #Include "modules\ports\Ports.ahk"
+#Include "modules\commanddeck\CommandDeck.ahk"
 
 Registry.Register(PortsModule())
+Registry.Register(CommandDeckModule())
 Registry.StartAll()
 
 Persistent

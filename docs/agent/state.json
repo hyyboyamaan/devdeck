@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P2-07",
+  "current_slice": "P3-01",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 21,
-    "pending": 33,
+    "done": 22,
+    "pending": 32,
     "in_progress": 0,
     "blocked": 0
   },
@@ -249,10 +249,10 @@
       "title": "v0.2 release prep",
       "file": "docs/slices/P2-07_v0-2-release-prep.md",
       "depends_on": ["P2-06"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Release gate: tag v0.2 after merge."
+      "notes": "Done 2026-12-21: devdeck.ahk wired with CommandDeckModule, README.md + CHANGELOG.md 0.2.0 updated."
     },
     {
       "id": "P3-01",

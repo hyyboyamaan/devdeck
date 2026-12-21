@@ -1,6 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0] - 2026-12-21
+
+### Added
+- P2-07: v0.2 release prep — wired `CommandDeckModule` into `devdeck.ahk`, updated `README.md` with CommandDeck docs and GIF placeholder.
 - P2-01: CommandDeck parser framework + `package.json` parser —
   `modules/commanddeck/parsers/{Parser,PackageJson}.ahk` with lockfile-based
   package-manager detection (`pnpm`, `yarn`, `bun`, `npm`), script order
