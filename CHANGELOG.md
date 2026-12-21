@@ -8,6 +8,10 @@
 - P4-02: GitPulse Ambient Widget — `modules/gitpulse/AmbientWidget.ahk`
   (`SetWinEventHook` foreground tracking, click-through badge with repo/branch/dirty/ahead-behind,
   configurable corner placement). Tests in `tests/P4-02_ambient_widget_test.ahk`.
+- P4-03: GitPulse quick panel actions — `modules/gitpulse/GitPulse.ahk` (branch
+  switch/create, commit with templates, push/pull/fetch, stash push/pop, diff
+  preview, PR/remote links, and typed-CONFIRM guard for destructive ops). Tests
+  in `tests/P4-03_gitpulse_actions_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P4-03",
+  "current_slice": "P4-04",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 32,
-    "pending": 22,
+    "done": 33,
+    "pending": 21,
     "in_progress": 0,
     "blocked": 0
   },
@@ -370,10 +370,10 @@
       "title": "Quick panel actions",
       "file": "docs/slices/P4-03_quick-panel-actions.md",
       "depends_on": ["P4-01", "P0-07"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/gitpulse/GitPulse.ahk + 2 tests (destructive confirmation + live temp repo); 101/101 tests pass."
     },
     {
       "id": "P4-04",
