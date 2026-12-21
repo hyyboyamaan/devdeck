@@ -73,8 +73,10 @@
 #Include "..\modules\workspace\Workspace.ahk"
 #Include "P4-04_cross_repo_test.ahk"
 #Include "P4-05_workspace_config_test.ahk"
+#Include "..\modules\snippetforge\SnippetParser.ahk"
 #Include "P4-06_workspace_launcher_test.ahk"
 #Include "P4-07_workspace_session_test.ahk"
+#Include "P5-01_snippet_parser_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -120,7 +122,8 @@ wiredTests := Map(
     "P4-04_cross_repo_test.ahk", true,
     "P4-05_workspace_config_test.ahk", true,
     "P4-06_workspace_launcher_test.ahk", true,
-    "P4-07_workspace_session_test.ahk", true
+    "P4-07_workspace_session_test.ahk", true,
+    "P5-01_snippet_parser_test.ahk", true
 )
 
 

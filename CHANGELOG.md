@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+- P5-01: SnippetForge VS Code snippet parser — `modules/snippetforge/SnippetParser.ahk`
+  (JSONC `.code-snippets`/language file parsing, `$1`/`${1:default}`/`${1|a,b|}`/
+  `$0`/mirrors/variables with `${VAR:default}`). Tests in
+  `tests/P5-01_snippet_parser_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 

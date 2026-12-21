@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-01",
+  "current_slice": "P5-02",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 38,
-    "pending": 16,
+    "done": 39,
+    "pending": 15,
     "in_progress": 0,
     "blocked": 0
   },
@@ -436,10 +436,10 @@
       "title": "Snippet format parser",
       "file": "docs/slices/P5-01_snippet-format-parser.md",
       "depends_on": ["P0-02"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/snippetforge/SnippetParser.ahk + JSONC & body grammar tests; 108/108 tests pass."
     },
     {
       "id": "P5-02",
