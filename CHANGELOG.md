@@ -13,6 +13,10 @@
   (clipboard-restoring paste expansion, `Tab`/`Shift+Tab`/`Esc` session
   navigation, per-app newline/indent profiles, `docs/snippetforge.md`). Tests in
   `tests/P5-03_expander_test.ahk`.
+- P5-04: SnippetForge overlay & authoring — `modules/snippetforge/SnippetForge.ahk`
+  (searchable snippet picker, create-snippet-from-clipboard/selection, delete,
+  VS Code import, prefix collision detection). Tests in
+  `tests/P5-04_snippetforge_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 

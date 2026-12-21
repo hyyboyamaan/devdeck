@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-04",
+  "current_slice": "P5-05",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 41,
-    "pending": 13,
+    "done": 42,
+    "pending": 12,
     "in_progress": 0,
     "blocked": 0
   },
@@ -469,10 +469,10 @@
       "title": "SnippetForge overlay + authoring",
       "file": "docs/slices/P5-04_snippetforge-overlay-authoring.md",
       "depends_on": ["P5-03"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/snippetforge/SnippetForge.ahk + authoring/collision/delete/import tests; 111/111 tests pass."
     },
     {
       "id": "P5-05",
