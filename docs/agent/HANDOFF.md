@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P5-04 SnippetForge overlay + authoring)
+Last updated: 2026-12-21 by session (P5-05 LogTail engine)
 ## Last completed task
-P5-04 SnippetForge overlay + authoring: complete, 111/111 tests passing.
+P5-05 LogTail engine: complete, 112/112 tests passing.
 ## Next task
-P5-05 LogTail engine (depends on P0-04).
+P5-06 LogTail viewer and filtering (depends on P5-05, P0-07).

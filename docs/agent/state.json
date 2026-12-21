@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-05",
+  "current_slice": "P5-06",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 42,
-    "pending": 12,
+    "done": 43,
+    "pending": 11,
     "in_progress": 0,
     "blocked": 0
   },
@@ -480,10 +480,10 @@
       "title": "LogTail engine",
       "file": "docs/slices/P5-05_logtail-engine.md",
       "depends_on": ["P0-04"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/logtail/Tailer.ahk + rotation/truncation/partial-flush/UTF-16/ring-cap tests; 112/112 tests pass."
     },
     {
       "id": "P5-06",

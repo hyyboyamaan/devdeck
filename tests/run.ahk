@@ -78,8 +78,10 @@
 #Include "P4-07_workspace_session_test.ahk"
 #Include "P5-01_snippet_parser_test.ahk"
 #Include "P5-02_snippet_sources_test.ahk"
+#Include "..\modules\logtail\Tailer.ahk"
 #Include "P5-03_expander_test.ahk"
 #Include "P5-04_snippetforge_test.ahk"
+#Include "P5-05_logtail_engine_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -129,7 +131,8 @@ wiredTests := Map(
     "P5-01_snippet_parser_test.ahk", true,
     "P5-02_snippet_sources_test.ahk", true,
     "P5-03_expander_test.ahk", true,
-    "P5-04_snippetforge_test.ahk", true
+    "P5-04_snippetforge_test.ahk", true,
+    "P5-05_logtail_engine_test.ahk", true
 )
 
 

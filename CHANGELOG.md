@@ -17,6 +17,10 @@
   (searchable snippet picker, create-snippet-from-clipboard/selection, delete,
   VS Code import, prefix collision detection). Tests in
   `tests/P5-04_snippetforge_test.ahk`.
+- P5-05: LogTail engine — `modules/logtail/Tailer.ahk` (`CreateFileW` shared
+  read/write/delete, `GetFileInformationByHandle` rotation & truncation detection,
+  UTF-8/UTF-16LE/BE BOM & heuristic decoding, partial-line idle flush, bounded
+  ring buffer). Tests in `tests/P5-05_logtail_engine_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 
