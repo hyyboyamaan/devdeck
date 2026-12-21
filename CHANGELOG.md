@@ -5,6 +5,9 @@
   `Status` via `porcelain=v2`, `Branches`, `Stashes`, `LogSummary`, `Diff`,
   `BuildPrUrl` for GitHub/GitLab/Bitbucket/Azure DevOps, TTL cache). Tests in
   `tests/P4-01_git_test.ahk`.
+- P4-02: GitPulse Ambient Widget — `modules/gitpulse/AmbientWidget.ahk`
+  (`SetWinEventHook` foreground tracking, click-through badge with repo/branch/dirty/ahead-behind,
+  configurable corner placement). Tests in `tests/P4-02_ambient_widget_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 

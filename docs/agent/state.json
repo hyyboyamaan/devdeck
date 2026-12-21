@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P4-02",
+  "current_slice": "P4-03",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 31,
-    "pending": 23,
+    "done": 32,
+    "pending": 22,
     "in_progress": 0,
     "blocked": 0
   },
@@ -359,10 +359,10 @@
       "title": "Ambient widget",
       "file": "docs/slices/P4-02_ambient-widget.md",
       "depends_on": ["P4-01", "P1-02"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/gitpulse/AmbientWidget.ahk + test + manual checklist; 99/99 tests pass."
     },
     {
       "id": "P4-03",
