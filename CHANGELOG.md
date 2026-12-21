@@ -10,6 +10,8 @@
 - P7-03: Resilience pass — `core/Resilience.ahk` (global `OnError` stack-trace
   logging, hotkey re-entrancy guards in `Registry.InvokeModule`, module init
   isolation, `tests/manual/P7-03.md`). Tests in `tests/P7-03_resilience_test.ahk`.
+- P7-04: Compatibility matrix & docs — `docs/compatibility.md`, `SECURITY.md`,
+  and updated `README.md` documentation links.
 
 ## [0.6.0] - 2026-12-21
 

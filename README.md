@@ -57,7 +57,11 @@ Open-source (MIT), single-process AutoHotkey v2 (64-bit) developer utility suite
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Compatibility Matrix & FAQ](docs/compatibility.md)
 - [Working Directory Detection](docs/cwd-detection.md)
+- [SnippetForge Notes](docs/snippetforge.md)
+- [Writing a ClipForge Transform](docs/writing-a-transform.md)
+- [Security Policy](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
 

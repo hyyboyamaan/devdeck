@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P7-04",
+  "current_slice": "P7-05",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 51,
-    "pending": 3,
+    "done": 52,
+    "pending": 2,
     "in_progress": 0,
     "blocked": 0
   },
@@ -579,10 +579,10 @@
       "title": "Compatibility matrix and docs",
       "file": "docs/slices/P7-04_compatibility-matrix-and-docs.md",
       "depends_on": ["P6-03"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "INDEX lists 'earlier phases'; encoded as the P6-03 release gate (INDEX rule 3)."
+      "notes": "Done 2026-12-21: docs/compatibility.md, SECURITY.md, README.md doc links updated; 120/120 tests pass."
     },
     {
       "id": "P7-05",
