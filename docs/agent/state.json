@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P1-05",
+  "current_slice": "P1-06",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 13,
-    "pending": 41,
+    "done": 14,
+    "pending": 40,
     "in_progress": 0,
     "blocked": 0
   },
@@ -161,10 +161,10 @@
       "title": "Ports: module UI and actions",
       "file": "docs/slices/P1-05_ports-module-ui-and-actions.md",
       "depends_on": ["P0-08", "P1-04"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/ports/Ports.ahk + 2 tests in tests/P1-05_ports_module_test.ahk + tests/manual/P1-05.md; 70/70 tests pass."
     },
     {
       "id": "P1-06",

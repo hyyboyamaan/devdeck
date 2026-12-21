@@ -53,3 +53,8 @@
   / `GetExtendedUdpTable` IPv4/IPv6 collection, PID start-time caching, and
   cwd/parent/cmdline project attribution). Tests in
   `tests/P1-04_ports_collector_test.ahk`.
+- P1-05: Ports module UI and actions — `modules/ports/Ports.ahk` (overlay rows
+  with project attribution, preview pane with parent chain and cmdline,
+  kill/kill-tree with critical-process double confirmation, open folder,
+  copy PID/port, open in browser, refresh). Tests in
+  `tests/P1-05_ports_module_test.ahk`.

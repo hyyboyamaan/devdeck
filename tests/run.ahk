@@ -53,6 +53,7 @@
 #Include "P1-02_context_test.ahk"
 #Include "P1-03_context_editors_test.ahk"
 #Include "P1-04_ports_collector_test.ahk"
+#Include "P1-05_ports_module_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -77,7 +78,8 @@ wiredTests := Map(
     "P1-01_shell_test.ahk", true,
     "P1-02_context_test.ahk", true,
     "P1-03_context_editors_test.ahk", true,
-    "P1-04_ports_collector_test.ahk", true
+    "P1-04_ports_collector_test.ahk", true,
+    "P1-05_ports_module_test.ahk", true
 )
 
 
