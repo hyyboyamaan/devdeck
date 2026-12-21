@@ -5,6 +5,9 @@
   (project markdown heading indexer, DevDocs offline `index.json`/`db.json`
   cache, MDN & `tldr` providers, language-aware ranking). Tests in
   `tests/P6-01_doc_sources_test.ahk`.
+- P6-02: DocPeek WebView2 overlay & fallback — `modules/docpeek/WebViewHost.ahk`
+  (runtime/loader check, HTML sanitization, theme-aware CSS, external link policy,
+  plain-text fallback). Tests in `tests/P6-02_webview2_test.ahk`.
 
 ## [0.5.0] - 2026-12-21
 
