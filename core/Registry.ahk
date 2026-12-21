@@ -35,6 +35,7 @@ class Registry {
     static _boundHotkeys := Map()
     static _notifiedConflicts := Map()
     static _conflicts := []
+    static _inFlight := Map()
 
     ; --------------------------------------------------------
     ; 1. REGISTER - Register a module instance
@@ -213,10 +214,17 @@ class Registry {
     }
 
     static InvokeModule(mod, ctx := "") {
+        if this._inFlight.Has(mod.name) && this._inFlight[mod.name]
+            return false
+        this._inFlight[mod.name] := true
         try {
             mod.Invoke(ctx)
+            return true
         } catch as e {
             Log.Error("Module Invoke failed: " mod.name, e.Message)
+            return false
+        } finally {
+            this._inFlight[mod.name] := false
         }
     }
 

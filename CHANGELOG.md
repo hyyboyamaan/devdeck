@@ -7,6 +7,9 @@
 - P7-02: Installer-less distribution & autostart — `core/Dist.ahk` and
   `scripts/build-release.ps1` (portable mode, `HKCU\...\Run` autostart toggle,
   opt-in-only GitHub release check). Tests in `tests/P7-02_dist_test.ahk`.
+- P7-03: Resilience pass — `core/Resilience.ahk` (global `OnError` stack-trace
+  logging, hotkey re-entrancy guards in `Registry.InvokeModule`, module init
+  isolation, `tests/manual/P7-03.md`). Tests in `tests/P7-03_resilience_test.ahk`.
 
 ## [0.6.0] - 2026-12-21
 

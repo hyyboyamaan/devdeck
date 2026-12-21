@@ -22,6 +22,11 @@ DllCall("SetThreadDpiAwarenessContext", "ptr", -4)
 #Include "core\ContextDetect.ahk"
 #Include "core\Overlay.ahk"
 #Include "core\Registry.ahk"
+#Include "core\SettingsUI.ahk"
+#Include "core\Dist.ahk"
+#Include "core\Resilience.ahk"
+
+Resilience.InstallOnError(true)
 
 #Include "modules\ports\Ports.ahk"
 #Include "modules\commanddeck\CommandDeck.ahk"

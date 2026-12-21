@@ -65,7 +65,7 @@ class SettingsUI {
         g.Add("Text", "xm ym w460 Bold", "Modules & Hotkeys")
 
         this._controls := Map()
-        modList := Registry.ListModules()
+        modList := Registry.List()
         for idx, m in modList {
             mCfg := modsCfg.Has(m.name) && (modsCfg[m.name] is Map) ? modsCfg[m.name] : Map()
             isEnabled := mCfg.Has("enabled") ? !!mCfg["enabled"] : true
