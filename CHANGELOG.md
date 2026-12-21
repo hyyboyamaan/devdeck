@@ -13,6 +13,10 @@
   (Base64/Base64URL, URL, HTML, JSON/regex escape, BCrypt MD5/SHA1/SHA256/SHA512,
   case conversions, line ops, and regex extractors). Tests in
   `tests/P3-03_transforms_enc_text_test.ahk`.
+- P3-04: Data format transforms — `modules/clipforge/transforms/DataFormats.ahk`
+  (JSON prettify/minify/sort, JSON <-> restricted YAML, RFC 4180 CSV <-> JSON,
+  Markdown table -> CSV, JSONPath, JSONL <-> JSON). Tests in
+  `tests/P3-04_transforms_data_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 

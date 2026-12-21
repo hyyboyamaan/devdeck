@@ -63,6 +63,7 @@
 #Include "P3-01_transform_registry_test.ahk"
 #Include "P3-02_detector_test.ahk"
 #Include "P3-03_transforms_enc_text_test.ahk"
+#Include "P3-04_transforms_data_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -97,7 +98,8 @@ wiredTests := Map(
     "P2-06_commanddeck_test.ahk", true,
     "P3-01_transform_registry_test.ahk", true,
     "P3-02_detector_test.ahk", true,
-    "P3-03_transforms_enc_text_test.ahk", true
+    "P3-03_transforms_enc_text_test.ahk", true,
+    "P3-04_transforms_data_test.ahk", true
 )
 
 
