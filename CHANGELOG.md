@@ -21,6 +21,10 @@
   read/write/delete, `GetFileInformationByHandle` rotation & truncation detection,
   UTF-8/UTF-16LE/BE BOM & heuristic decoding, partial-line idle flush, bounded
   ring buffer). Tests in `tests/P5-05_logtail_engine_test.ahk`.
+- P5-06: LogTail UI & filtering — `modules/logtail/LogTail.ahk` (multi-source
+  timestamp merge, substring/regex/case/invert filter with inline regex error,
+  level detection, timestamp jump, copy matching, 50k lines benchmarked at 78 ms).
+  Tests in `tests/P5-06_logtail_ui_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-06",
+  "current_slice": "P5-07",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 43,
-    "pending": 11,
+    "done": 44,
+    "pending": 10,
     "in_progress": 0,
     "blocked": 0
   },
@@ -491,10 +491,10 @@
       "title": "LogTail UI",
       "file": "docs/slices/P5-06_logtail-ui.md",
       "depends_on": ["P5-05", "P0-07"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/logtail/LogTail.ahk + merge/regex/invert/50k benchmark (78ms) tests; 114/114 tests pass."
     },
     {
       "id": "P5-07",
