@@ -85,8 +85,10 @@
 #Include "P5-05_logtail_engine_test.ahk"
 #Include "P5-06_logtail_ui_test.ahk"
 #Include "P6-01_doc_sources_test.ahk"
+#Include "..\core\SettingsUI.ahk"
 #Include "P6-02_webview2_test.ahk"
 #Include "P6-03_docpeek_test.ahk"
+#Include "P7-01_settings_ui_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -141,7 +143,8 @@ wiredTests := Map(
     "P5-06_logtail_ui_test.ahk", true,
     "P6-01_doc_sources_test.ahk", true,
     "P6-02_webview2_test.ahk", true,
-    "P6-03_docpeek_test.ahk", true
+    "P6-03_docpeek_test.ahk", true,
+    "P7-01_settings_ui_test.ahk", true
 )
 
 

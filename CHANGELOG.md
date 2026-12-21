@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- P7-01: Settings UI — `core/SettingsUI.ahk` (module enable/disable, hotkey
+  rebinding, shell & theme preferences, atomic `SaveGlobalConfig` preserving
+  unknown keys). Tests in `tests/P7-01_settings_ui_test.ahk`.
 
 ## [0.6.0] - 2026-12-21
 

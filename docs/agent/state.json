@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P7-01",
+  "current_slice": "P7-02",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 48,
-    "pending": 6,
+    "done": 49,
+    "pending": 5,
     "in_progress": 0,
     "blocked": 0
   },
@@ -546,10 +546,10 @@
       "title": "Settings UI",
       "file": "docs/slices/P7-01_settings-ui.md",
       "depends_on": ["P6-03"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "INDEX lists 'earlier phases'; encoded as the P6-03 release gate (INDEX rule 3)."
+      "notes": "Done 2026-12-21: core/SettingsUI.ahk + atomic SaveGlobalConfig & unknown-key preservation tests; 118/118 tests pass."
     },
     {
       "id": "P7-02",
