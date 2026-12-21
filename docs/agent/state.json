@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P4-07",
+  "current_slice": "P4-08",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 36,
-    "pending": 18,
+    "done": 37,
+    "pending": 17,
     "in_progress": 0,
     "blocked": 0
   },
@@ -414,10 +414,10 @@
       "title": "Workspace: session capture and persistence",
       "file": "docs/slices/P4-07_workspace-session-capture-and-persistence.md",
       "depends_on": ["P4-06"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/workspace/Workspace.ahk + capture/persistence/recent/close tests; 107/107 tests pass."
     },
     {
       "id": "P4-08",

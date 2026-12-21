@@ -24,6 +24,10 @@
   (`wt.exe` tab/split-pane & browser command builders, pre-launch window snapshot
   matching, stability + 500 ms re-apply placement, fault-isolated step execution).
   Tests in `tests/P4-06_workspace_launcher_test.ahk`.
+- P4-07: Workspace session capture & persistence — `modules/workspace/Workspace.ahk`
+  (capture visible windows into `.devdeck.json`, recent workspaces history,
+  graceful close of launched windows, `WorkspaceModule`). Tests in
+  `tests/P4-07_workspace_session_test.ahk`.
 
 ## [0.3.0] - 2026-12-21
 
