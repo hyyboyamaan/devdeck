@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P5-03",
+  "current_slice": "P5-04",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 40,
-    "pending": 14,
+    "done": 41,
+    "pending": 13,
     "in_progress": 0,
     "blocked": 0
   },
@@ -458,10 +458,10 @@
       "title": "Expansion engine + placeholder navigation",
       "file": "docs/slices/P5-03_expansion-engine-placeholder-navigation.md",
       "depends_on": ["P5-01", "P0-08"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/snippetforge/Expander.ahk + docs/snippetforge.md + tests/manual/P5-03.md + offset/indent tests; 110/110 tests pass."
     },
     {
       "id": "P5-04",

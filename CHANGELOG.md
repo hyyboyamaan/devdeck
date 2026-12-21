@@ -9,6 +9,10 @@
   (loads VS Code user, `.vscode/*.code-snippets`, and DevDeck snippet dirs,
   filters by `Context.language`, indexes by prefix). Tests in
   `tests/P5-02_snippet_sources_test.ahk`.
+- P5-03: SnippetForge expansion engine — `modules/snippetforge/Expander.ahk`
+  (clipboard-restoring paste expansion, `Tab`/`Shift+Tab`/`Esc` session
+  navigation, per-app newline/indent profiles, `docs/snippetforge.md`). Tests in
+  `tests/P5-03_expander_test.ahk`.
 
 ## [0.4.0] - 2026-12-21
 
