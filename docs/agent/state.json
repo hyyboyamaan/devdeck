@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P2-03",
+  "current_slice": "P2-04",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 17,
-    "pending": 37,
+    "done": 18,
+    "pending": 36,
     "in_progress": 0,
     "blocked": 0
   },
@@ -205,10 +205,10 @@
       "title": "Parsers: docker-compose and Procfile",
       "file": "docs/slices/P2-03_parsers-docker-compose-and-procfile.md",
       "depends_on": ["P2-01"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/commanddeck/parsers/{DockerCompose,Procfile}.ahk + 2 tests; 76/76 tests pass."
     },
     {
       "id": "P2-04",
