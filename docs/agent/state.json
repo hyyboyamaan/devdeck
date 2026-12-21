@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "devdeck",
   "max_attempts_per_slice": 3,
-  "current_slice": "P2-05",
+  "current_slice": "P2-06",
   "last_updated": "2026-12-21",
   "stats": {
     "total": 54,
-    "done": 19,
-    "pending": 35,
+    "done": 20,
+    "pending": 34,
     "in_progress": 0,
     "blocked": 0
   },
@@ -227,10 +227,10 @@
       "title": "Runner: spawn into the right shell",
       "file": "docs/slices/P2-05_runner-spawn-into-the-right-shell.md",
       "depends_on": ["P1-02", "P0-04"],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": ""
+      "notes": "Done 2026-12-21: modules/commanddeck/Runner.ahk + 2 tests; 80/80 tests pass."
     },
     {
       "id": "P2-06",

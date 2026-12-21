@@ -1,6 +1,6 @@
 # HANDOFF: latest state
-Last updated: 2026-12-21 by session (P2-04 pyproject & tasks.json parsers)
+Last updated: 2026-12-21 by session (P2-05 CommandDeck Runner)
 ## Last completed task
-P2-04 Parsers: pyproject, tasks.json, poetry/hatch/PDM scripts: complete, 78/78 tests passing.
+P2-05 Runner: spawn into the right shell: complete, 80/80 tests passing.
 ## Next task
-P2-05 Runner: spawn into the right shell (depends on P1-02, P0-04).
+P2-06 CommandDeck module (depends on P2-01..P2-05, P0-08).

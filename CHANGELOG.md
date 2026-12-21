@@ -17,6 +17,9 @@
   `modules/commanddeck/parsers/{Pyproject,VsCodeTasks}.ahk` with uv/poetry/pdm/hatch
   runner detection and `${workspaceFolder}` substitution. Tests in
   `tests/P2-04_parsers_py_tasks_test.ahk`.
+- P2-05: CommandDeck Runner — `modules/commanddeck/Runner.ahk` (`spawn`,
+  `inject` with cwd guard & clipboard restore, and `background` modes across
+  `pwsh`, `powershell`, `cmd`, and `bash`). Tests in `tests/P2-05_runner_test.ahk`.
 
 ## [0.1.0] - 2026-12-21
 

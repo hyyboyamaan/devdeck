@@ -58,6 +58,7 @@
 #Include "P2-02_parsers_make_just_test.ahk"
 #Include "P2-03_parsers_compose_procfile_test.ahk"
 #Include "P2-04_parsers_py_tasks_test.ahk"
+#Include "P2-05_runner_test.ahk"
 
 
 ; ------------------------------------------------------------
@@ -87,7 +88,8 @@ wiredTests := Map(
     "P2-01_parser_package_json_test.ahk", true,
     "P2-02_parsers_make_just_test.ahk", true,
     "P2-03_parsers_compose_procfile_test.ahk", true,
-    "P2-04_parsers_py_tasks_test.ahk", true
+    "P2-04_parsers_py_tasks_test.ahk", true,
+    "P2-05_runner_test.ahk", true
 )
 
 
