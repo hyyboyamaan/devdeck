@@ -17,6 +17,10 @@
   (JSON prettify/minify/sort, JSON <-> restricted YAML, RFC 4180 CSV <-> JSON,
   Markdown table -> CSV, JSONPath, JSONL <-> JSON). Tests in
   `tests/P3-04_transforms_data_test.ahk`.
+- P3-05: CodeGen, JWT & Time transforms — `modules/clipforge/transforms/TypesJwtTime.ahk`
+  (JSON -> TypeScript/Python/Go/Rust types with array shape merging & nullability,
+  offline JWT decode, and Unix/ISO timestamp converter). Tests in
+  `tests/P3-05_transforms_types_jwt_time_test.ahk`.
 
 ## [0.2.0] - 2026-12-21
 
