@@ -17,7 +17,7 @@ jobs:
       - name: Install AutoHotkey v2
         shell: pwsh
         run: |
-          $url = "https://www.autohotkey.com/download/ahk-v2.zip"
+          $url = "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.19/AutoHotkey_2.0.19.zip"
           $zip = "$env:TEMP\ahk-v2.zip"
           Invoke-WebRequest -Uri $url -OutFile $zip
           Expand-Archive -Path $zip -DestinationPath "C:\AutoHotkeyV2" -Force
