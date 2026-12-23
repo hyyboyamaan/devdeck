@@ -129,10 +129,13 @@ class ContextDetect {
     static Capture(hwnd := "") {
         ctx := Context()
         try {
-            if (hwnd = "" || hwnd = 0)
+            if (hwnd = "" || hwnd = 0) {
                 hwnd := DllCall("GetForegroundWindow", "ptr")
-            if (!hwnd || !DllCall("IsWindow", "ptr", hwnd, "int"))
+                if (!hwnd || !DllCall("IsWindow", "ptr", hwnd, "int"))
+                    return ctx
+            } else if (!WinExist("ahk_id " hwnd) || !DllCall("IsWindow", "ptr", hwnd, "int")) {
                 return ctx
+            }
 
             ctx.hwnd := hwnd
             ctx.title := Win.GetTitle(hwnd)

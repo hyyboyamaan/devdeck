@@ -70,8 +70,21 @@ Test_ContextDetect_PickTerminalCandidate() {
 }
 
 Test_ContextDetect_CaptureDoesNotThrow() {
-    ctx := ContextDetect.Capture(0)
+    ctx := ContextDetect.Capture(999999999)
     Assert.Equal("none", ctx.cwdSource, "Invalid hwnd returns safe Context")
+    Assert.Equal("", ctx.cwd, "Invalid hwnd returns empty cwd")
+    Assert.Equal("other", ctx.kind, "Invalid hwnd returns kind other")
+
+    ; Prove invalid non-zero hwnd returns "none" even when foreground window has a path-like title
+    g := Gui(, "C:\Users\dev\repo - pwsh")
+    try {
+        g.Show("w200 h80")
+        ctxInvalid := ContextDetect.Capture(999999999)
+        Assert.Equal("none", ctxInvalid.cwdSource, "Invalid hwnd gives none even with path-titled foreground window")
+    } finally {
+        try g.Destroy()
+    }
+
     Assert.True(ContextDetect.IsShellExe("pwsh.exe"), "pwsh.exe recognized as shell")
     Assert.Equal(false, ContextDetect.IsShellExe("notepad.exe"), "notepad.exe not a shell")
 }
